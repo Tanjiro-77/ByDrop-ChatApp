@@ -2,20 +2,54 @@ const fs = require("fs");
 const path = require("path");
 const baseConfig = require("./app.json");
 
-module.exports = () => {
-  const expo = {
-    ...baseConfig.expo,
-    android: {
-      ...baseConfig.expo.android,
-    },
+const EXTRA_PLUGINS = [
+  "@sentry/react-native",
+  "expo-secure-store",
+  // "./plugins/withAndroidHardening.js",
+];
+
+function resolveExistingFile(candidatePath) {
+  if (!candidatePath) return undefined;
+  const resolved = path.isAbsolute(candidatePath)
+    ? candidatePath
+    : path.resolve(__dirname, candidatePath);
+  return fs.existsSync(resolved) ? resolved : undefined;
+}
+
+module.exports = ({ config } = {}) => {
+  const sourceExpo = {
+    ...(config || {}),
+    ...(baseConfig.expo || {}),
   };
 
-  const localGoogleServicesPath = path.resolve(__dirname, "google-services.json");
-  if (process.env.GOOGLE_SERVICES_JSON_PATH) {
-    expo.android.googleServicesFile = process.env.GOOGLE_SERVICES_JSON_PATH;
-  } else if (fs.existsSync(localGoogleServicesPath)) {
-    expo.android.googleServicesFile = "./google-services.json";
+  const androidConfig = {
+    ...(sourceExpo.android || {}),
+  };
+
+  const envGoogleServices = resolveExistingFile(
+    process.env.GOOGLE_SERVICES_JSON_PATH
+  );
+  const localGoogleServices = resolveExistingFile(
+    path.join(__dirname, "google-services.json")
+  );
+
+  if (envGoogleServices) {
+    androidConfig.googleServicesFile = envGoogleServices;
+  } else if (localGoogleServices) {
+    androidConfig.googleServicesFile = "./google-services.json";
+  } else {
+    delete androidConfig.googleServicesFile;
   }
 
-  return { expo };
+  const mergedPlugins = Array.from(
+    new Set([...(sourceExpo.plugins || []), ...EXTRA_PLUGINS])
+  );
+
+  return {
+    expo: {
+      ...sourceExpo,
+      android: androidConfig,
+      plugins: mergedPlugins,
+    },
+  };
 };
