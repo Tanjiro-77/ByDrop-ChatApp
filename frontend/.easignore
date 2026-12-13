@@ -1,0 +1,12 @@
+../bubbly-promo/
+../bubbly/
+../web/
+.claide/
+*.log
+node_modules/
+dist/
+build/
+.cache/
+*.tar.gz
+*.zip
+*.tgz
