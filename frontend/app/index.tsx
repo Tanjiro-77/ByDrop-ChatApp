@@ -15,6 +15,7 @@ import Animated, {
   FadeIn,
   FadeInDown,
   FadeInUp,
+  cancelAnimation,
   interpolate,
   useAnimatedStyle,
   useSharedValue,
@@ -114,6 +115,9 @@ const TypingWaveDot = ({ delayMs }: { delayMs: number }) => {
         false
       )
     );
+    return () => {
+      cancelAnimation(lift);
+    };
   }, [delayMs, lift]);
 
   const dotStyle = useAnimatedStyle(() => ({
@@ -270,14 +274,36 @@ const SplashScreen = () => {
       -1,
       true
     );
+
+    return () => {
+      cancelAnimation(auraBreath);
+      cancelAnimation(orbitOuter);
+      cancelAnimation(orbitInner);
+      cancelAnimation(shimmerProgress);
+      cancelAnimation(logoSheen);
+      cancelAnimation(emblemFloat);
+      cancelAnimation(dotPulse);
+      cancelAnimation(emblemTapScale);
+      cancelAnimation(tapRipple);
+      cancelAnimation(warmupProgress);
+      cancelAnimation(tipProgress);
+      cancelAnimation(tipCardScale);
+      cancelAnimation(scoreBump);
+    };
   }, [
     auraBreath,
     dotPulse,
     emblemFloat,
+    emblemTapScale,
     logoSheen,
     orbitInner,
     orbitOuter,
+    scoreBump,
     shimmerProgress,
+    tapRipple,
+    tipCardScale,
+    tipProgress,
+    warmupProgress,
   ]);
 
   // Auto-cycle Insider Tips with animated hairline progress
@@ -314,8 +340,10 @@ const SplashScreen = () => {
 
   const spawnBurst = useCallback(
     (x: number, y: number, color: string, label: string) => {
+      const safeX = Number.isFinite(x) ? x : emblemCenterRef.current.x;
+      const safeY = Number.isFinite(y) ? y : emblemCenterRef.current.y;
       const id = burstIdRef.current++;
-      setBursts((prev) => [...prev.slice(-8), { id, x, y, color, label }]);
+      setBursts((prev) => [...prev.slice(-8), { id, x: safeX, y: safeY, color, label }]);
       registerTimeout(() => {
         setBursts((prev) => prev.filter((item) => item.id !== id));
       }, 760);
@@ -427,13 +455,15 @@ const SplashScreen = () => {
     const nextMode = (microModeIdx + 1) % MICRO_BADGE_MODES.length;
     setMicroModeIdx(nextMode);
 
+    const rawX = e?.nativeEvent?.pageX;
+    const rawY = e?.nativeEvent?.pageY;
     const tapX =
-      typeof e?.nativeEvent?.pageX === "number" && e.nativeEvent.pageX > 0
-        ? e.nativeEvent.pageX
+      typeof rawX === "number" && Number.isFinite(rawX) && rawX > 0
+        ? rawX
         : emblemCenterRef.current.x;
     const tapY =
-      typeof e?.nativeEvent?.pageY === "number" && e.nativeEvent.pageY > 0
-        ? e.nativeEvent.pageY
+      typeof rawY === "number" && Number.isFinite(rawY) && rawY > 0
+        ? rawY
         : emblemCenterRef.current.y;
 
     const reaction = TAP_REACTIONS[Math.floor(Math.random() * TAP_REACTIONS.length)];
@@ -582,11 +612,13 @@ const SplashScreen = () => {
         pointerEvents="none"
       />
 
-      <Image
-        source={require("../assets/images/bgPattern.png")}
-        style={styles.patternOverlay}
-        resizeMode="cover"
-      />
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        <Image
+          source={require("../assets/images/bgPattern.png")}
+          style={styles.patternOverlay}
+          resizeMode="cover"
+        />
+      </View>
 
       {/* Ambient Specular Glass Bubbles & Twinkling Firefly Sparks */}
       {GLASS_BUBBLES.map((b, i) => (
@@ -670,13 +702,12 @@ const SplashScreen = () => {
         >
           {/* Floating Tap Micro-Reaction Pill */}
           {reactionText && (
-            <Animated.View
-              entering={FadeInUp.duration(180)}
+            <View
               pointerEvents="none"
               style={styles.reactionPill}
             >
               <Text style={styles.reactionText}>{reactionText}</Text>
-            </Animated.View>
+            </View>
           )}
 
           {/* Warm Honey Gold SVG Radial Nebula */}
@@ -853,17 +884,18 @@ const SplashScreen = () => {
         {/* Interactive "While You Wait" Bydrop Insider Discovery Card */}
         <Animated.View
           entering={FadeInUp.delay(140).duration(400)}
-          style={[styles.tipWrapper, tipCardAnimStyle]}
+          style={styles.tipWrapper}
         >
-          <TouchableOpacity
-            activeOpacity={0.9}
-            onPress={handleNextTip}
-            onLayout={(e) => {
-              const w = e.nativeEvent.layout.width;
-              if (w > 0) setTipCardWidth(w);
-            }}
-            style={styles.tipCard}
-          >
+          <Animated.View style={tipCardAnimStyle}>
+            <TouchableOpacity
+              activeOpacity={0.9}
+              onPress={handleNextTip}
+              onLayout={(e) => {
+                const w = e.nativeEvent.layout.width;
+                if (w > 0) setTipCardWidth(w);
+              }}
+              style={styles.tipCard}
+            >
             <LinearGradient
               colors={[
                 "rgba(255, 255, 255, 0.08)",
@@ -920,26 +952,24 @@ const SplashScreen = () => {
               ))}
             </View>
 
-            <View style={styles.tipHairlineTrack}>
-              <Animated.View
-                style={[
-                  styles.tipHairlineFill,
-                  { backgroundColor: currentTip.accent },
-                  tipHairlineStyle,
-                ]}
-              />
-            </View>
-          </TouchableOpacity>
+              <View style={styles.tipHairlineTrack}>
+                <Animated.View
+                  style={[
+                    styles.tipHairlineFill,
+                    { backgroundColor: currentTip.accent },
+                    tipHairlineStyle,
+                  ]}
+                />
+              </View>
+            </TouchableOpacity>
+          </Animated.View>
         </Animated.View>
 
         {/* Subtle interactive prompt when cold-start takes > 2s */}
         {score === 0 && elapsedSecs >= 2 && !isReady && (
-          <Animated.Text
-            entering={FadeIn.duration(400)}
-            style={styles.playHintText}
-          >
+          <Text style={styles.playHintText}>
             Tap glowing drops or the logo to play while waking ✨
-          </Animated.Text>
+          </Text>
         )}
       </View>
 

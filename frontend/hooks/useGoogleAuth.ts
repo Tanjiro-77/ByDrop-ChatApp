@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Alert, Platform } from "react-native";
 import { BubblyAlert } from "../components/BubblyAlert";
 import * as WebBrowser from "expo-web-browser";
 import * as Google from "expo-auth-session/providers/google";
+import Constants from "expo-constants";
 import { useAuth } from "../contexts/authContext";
 import {
     GOOGLE_WEB_CLIENT_ID,
@@ -15,31 +16,52 @@ WebBrowser.maybeCompleteAuthSession();
 export const useGoogleAuth = () => {
     const { signInWithGoogle } = useAuth();
     const [isLoading, setIsLoading] = useState(false);
+    const exchangeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    const hasClientForPlatform = Platform.select({
-        ios: !!GOOGLE_IOS_CLIENT_ID,
-        android: !!GOOGLE_ANDROID_CLIENT_ID,
-        default: !!GOOGLE_WEB_CLIENT_ID,
-    });
+    const isExpoGo =
+        Constants.appOwnership === "expo" ||
+        Constants.executionEnvironment === "storeClient";
+
+    const hasClientForPlatform = isExpoGo
+        ? Boolean(GOOGLE_WEB_CLIENT_ID)
+        : Platform.select({
+              ios: Boolean(GOOGLE_IOS_CLIENT_ID),
+              android: Boolean(GOOGLE_ANDROID_CLIENT_ID),
+              default: Boolean(GOOGLE_WEB_CLIENT_ID),
+          });
 
     const [request, response, promptAsync] = Google.useAuthRequest({
-        webClientId: GOOGLE_WEB_CLIENT_ID || "unconfigured",
-        androidClientId: GOOGLE_ANDROID_CLIENT_ID || "unconfigured",
-        iosClientId: GOOGLE_IOS_CLIENT_ID || "unconfigured",
+        webClientId: GOOGLE_WEB_CLIENT_ID || undefined,
+        androidClientId: GOOGLE_ANDROID_CLIENT_ID || undefined,
+        iosClientId: GOOGLE_IOS_CLIENT_ID || undefined,
         scopes: ["profile", "email"],
     });
 
+    const clearExchangeTimeout = () => {
+        if (exchangeTimeoutRef.current) {
+            clearTimeout(exchangeTimeoutRef.current);
+            exchangeTimeoutRef.current = null;
+        }
+    };
+
+    useEffect(() => {
+        return () => clearExchangeTimeout();
+    }, []);
+
     useEffect(() => {
         if (response?.type === "success") {
+            clearExchangeTimeout();
             const { authentication, params } = response;
             const idToken = authentication?.idToken || params?.id_token;
-            const accessToken = authentication?.accessToken;
+            const accessToken = authentication?.accessToken || params?.access_token;
 
             handleAuthSuccess(idToken, accessToken);
         } else if (response?.type === "error") {
+            clearExchangeTimeout();
             setIsLoading(false);
             BubblyAlert.alert("Google Sign-In Error", response.error?.message || "Could not sign in with Google.");
         } else if (response) {
+            clearExchangeTimeout();
             setIsLoading(false);
         }
     }, [response]);
@@ -142,9 +164,25 @@ export const useGoogleAuth = () => {
             setIsLoading(true);
             const result = await promptAsync();
             if (result?.type !== "success") {
+                clearExchangeTimeout();
                 setIsLoading(false);
+            } else {
+                clearExchangeTimeout();
+                // Safety fallback if expo-auth-session code-to-token exchange rejects without updating response
+                exchangeTimeoutRef.current = setTimeout(() => {
+                    setIsLoading((loading) => {
+                        if (loading) {
+                            BubblyAlert.alert(
+                                "Google Sign-In Failed",
+                                "Google token exchange timed out. Check your Google OAuth Client ID and redirect URI configuration."
+                            );
+                        }
+                        return false;
+                    });
+                }, 15000);
             }
         } catch (error: any) {
+            clearExchangeTimeout();
             console.error("promptAsync error:", error);
             setIsLoading(false);
             BubblyAlert.alert("Sign-In Error", error.message || "Could not open Google Sign-In sheet.");

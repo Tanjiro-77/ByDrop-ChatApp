@@ -18,7 +18,8 @@ export const register = async (
   email: string,
   password: string,
   name: string,
-  avatar?: string | null
+  avatar?: string | null,
+  phoneNumber?: string
 ): Promise<{ token: string }> => {
   try {
     const response = await axios.post(`${API_URL}/auth/register`, {
@@ -26,6 +27,7 @@ export const register = async (
       password,
       name,
       avatar,
+      ...(phoneNumber ? { phoneNumber } : {}),
     });
     return response.data;
   } catch (error: any) {

@@ -41,19 +41,21 @@ const Register = () => {
     const handleSubmit = async () => {
         const cleanName = nameRef.current.trim();
         const cleanEmail = emailRef.current.trim().toLowerCase();
-        const cleanPhone = phoneRef.current.trim();
-        const cleanDigits = cleanPhone.replace(/\D/g, "");
+        const rawPhone = phoneRef.current.trim();
+        const hasPlus = rawPhone.startsWith("+");
+        const cleanDigits = rawPhone.replace(/\D/g, "");
+        const normalizedPhone = cleanDigits ? (hasPlus ? `+${cleanDigits}` : cleanDigits) : "";
         const cleanPassword = passwordRef.current;
 
-        if (!cleanName || !cleanEmail || !cleanPhone || !cleanPassword) {
+        if (!cleanName || !rawPhone || !cleanEmail || !cleanPassword) {
             hapticTap("error");
             BubblyAlert.alert('Sign Up', "Name, phone number, email, and password are all required");
             return;
         }
 
-        if (cleanDigits.length < 7 || cleanDigits.length > 18) {
+        if (normalizedPhone.length < 7 || normalizedPhone.length > 18) {
             hapticTap("error");
-            BubblyAlert.alert('Sign Up', "Please enter a valid phone number (7 to 18 digits)");
+            BubblyAlert.alert('Sign Up', "Please enter a valid phone number (7 to 18 characters including optional +)");
             return;
         }
 
@@ -71,7 +73,7 @@ const Register = () => {
 
         try {
             setIsLoading(true);
-            await signUp(cleanEmail, cleanPassword, cleanName, "", cleanPhone);
+            await signUp(cleanEmail, cleanPassword, cleanName, "", normalizedPhone);
             hapticTap("celebration");
         } catch (error: any) {
             hapticTap("error");

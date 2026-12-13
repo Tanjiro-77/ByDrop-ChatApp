@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { GestureResponderEvent, Pressable, StyleSheet, View } from "react-native";
 import Animated, {
   Easing,
+  cancelAnimation,
   interpolate,
   useAnimatedStyle,
   useSharedValue,
@@ -36,6 +37,7 @@ export const InteractiveDropOrb = ({ orb, onPop }: InteractiveDropOrbProps) => {
   const drift = useSharedValue(0);
   const pulse = useSharedValue(0);
   const appear = useSharedValue(0.01);
+  const pressScale = useSharedValue(1);
 
   useEffect(() => {
     appear.value = 0.01;
@@ -43,6 +45,9 @@ export const InteractiveDropOrb = ({ orb, onPop }: InteractiveDropOrbProps) => {
       orb.generation === 0 ? orb.delayMs : 80,
       withSpring(1, { damping: 11, stiffness: 210 })
     );
+    return () => {
+      cancelAnimation(appear);
+    };
   }, [appear, orb.generation, orb.delayMs]);
 
   useEffect(() => {
@@ -62,7 +67,12 @@ export const InteractiveDropOrb = ({ orb, onPop }: InteractiveDropOrbProps) => {
       -1,
       true
     );
-  }, [drift, orb.id, pulse]);
+    return () => {
+      cancelAnimation(drift);
+      cancelAnimation(pulse);
+      cancelAnimation(pressScale);
+    };
+  }, [drift, orb.id, pressScale, pulse]);
 
   const containerStyle = useAnimatedStyle(() => {
     const dir = orb.id % 2 === 0 ? 1 : -1;
@@ -70,25 +80,27 @@ export const InteractiveDropOrb = ({ orb, onPop }: InteractiveDropOrbProps) => {
       transform: [
         { translateY: interpolate(drift.value, [0, 1], [6, -12]) },
         { translateX: interpolate(drift.value, [0, 1], [-5 * dir, 6 * dir]) },
-        { scale: appear.value * interpolate(pulse.value, [0, 1], [0.95, 1.07]) },
+        { scale: appear.value * pressScale.value * interpolate(pulse.value, [0, 1], [0.95, 1.07]) },
       ],
       opacity: interpolate(appear.value, [0, 0.3, 1], [0, 0.9, 1]),
     };
-  });
+  }, [appear, drift, orb.id, pressScale, pulse]);
 
   const haloStyle = useAnimatedStyle(() => ({
     transform: [{ scale: interpolate(pulse.value, [0, 1], [1, 1.28]) }],
     opacity: interpolate(pulse.value, [0, 1], [0.45, 0.85]),
-  }));
+  }), [pulse]);
 
   const handlePress = (e: GestureResponderEvent) => {
+    const rawX = e?.nativeEvent?.pageX;
+    const rawY = e?.nativeEvent?.pageY;
     const tapX =
-      typeof e?.nativeEvent?.pageX === "number" && e.nativeEvent.pageX > 0
-        ? e.nativeEvent.pageX
+      typeof rawX === "number" && Number.isFinite(rawX) && rawX > 0
+        ? rawX
         : orb.x + orbSize / 2;
     const tapY =
-      typeof e?.nativeEvent?.pageY === "number" && e.nativeEvent.pageY > 0
-        ? e.nativeEvent.pageY
+      typeof rawY === "number" && Number.isFinite(rawY) && rawY > 0
+        ? rawY
         : orb.y + orbSize / 2;
     onPop(orb, tapX, tapY);
   };
@@ -127,8 +139,14 @@ export const InteractiveDropOrb = ({ orb, onPop }: InteractiveDropOrbProps) => {
       />
       <Pressable
         onPress={handlePress}
+        onPressIn={() => {
+          pressScale.value = withSpring(0.84, { damping: 14, stiffness: 360 });
+        }}
+        onPressOut={() => {
+          pressScale.value = withSpring(1, { damping: 12, stiffness: 260 });
+        }}
         hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
-        style={({ pressed }) => [
+        style={[
           styles.orbButton,
           {
             width: orbSize,
@@ -136,17 +154,18 @@ export const InteractiveDropOrb = ({ orb, onPop }: InteractiveDropOrbProps) => {
             borderColor: cfg.borderColor,
             backgroundColor: "rgba(20, 16, 11, 0.72)",
             shadowColor: cfg.coreColor,
-            transform: [{ scale: pressed ? 0.84 : 1 }],
           },
         ]}
       >
         <View
+          pointerEvents="none"
           style={[
             styles.innerCore,
             { backgroundColor: cfg.glowColor },
           ]}
         />
         <View
+          pointerEvents="none"
           style={[
             styles.specularCrescent,
             {

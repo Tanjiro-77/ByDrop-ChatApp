@@ -6,6 +6,7 @@ import { useRouter } from "expo-router";
 import { CaretLeft } from 'phosphor-react-native';
 import { verticalScale } from "../utils/styling";
 import { hapticTap } from "../utils/haptics";
+import { useAuth } from "../contexts/authContext";
 
 const BackButton = ({
     style,
@@ -14,6 +15,7 @@ const BackButton = ({
     haptic = "medium",
 }: BackButtonProps) => {
     const router = useRouter();
+    const { user } = useAuth();
     return (
         <TouchableOpacity
             onPress={() => {
@@ -21,7 +23,7 @@ const BackButton = ({
                     hapticTap(haptic);
                 }
                 if (router.canGoBack()) router.back();
-                else router.replace("/(main)/home");
+                else router.replace(user ? "/(main)/home" : "/(auth)/welcome");
             }}
             style={[styles.button, style]}
             activeOpacity={0.7}

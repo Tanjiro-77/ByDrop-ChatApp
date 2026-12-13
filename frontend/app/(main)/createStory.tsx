@@ -20,7 +20,7 @@ import { createStory, isSocketConnected, updatePrivacy } from '../../socket/sock
 import { uploadFileToCloudinary } from '../../services/imageService';
 import { hapticTap } from '../../utils/haptics';
 import { useAuth } from '../../contexts/authContext';
-import { loadPreferencesBundle, persistPreferencesPatch } from '../../services/preferencesService';
+import { loadEffectivePreferences, persistPreferencesPatch } from '../../services/preferencesService';
 import { StoryPrivacyModal } from '../../components/StoryPrivacyModal';
 
 interface GradientPreset {
@@ -106,7 +106,7 @@ const CreateStory = () => {
     const [fontStyle, setFontStyle] = useState<'classic' | 'serif' | 'mono' | 'neon'>('classic');
 
     useEffect(() => {
-        loadPreferencesBundle(currentUser?.id).then((bundle) => {
+        loadEffectivePreferences(currentUser?.id).then((bundle) => {
             if (Array.isArray(bundle.privacy?.storyHiddenFrom)) {
                 setHiddenFromIds(bundle.privacy.storyHiddenFrom);
             }

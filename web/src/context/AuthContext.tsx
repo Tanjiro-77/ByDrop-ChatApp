@@ -11,7 +11,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string, name: string, avatar?: string | null) => Promise<void>;
+  register: (email: string, password: string, name: string, avatar?: string | null, phoneNumber?: string) => Promise<void>;
   logout: () => void;
   updateUser: (data: Partial<UserProps>) => void;
 }
@@ -86,15 +86,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const register = async (email: string, password: string, name: string, avatar?: string | null) => {
-    const res = await apiRegister(email, password, name, avatar);
+  const register = async (
+    email: string,
+    password: string,
+    name: string,
+    avatar?: string | null,
+    phoneNumber?: string
+  ) => {
+    const res = await apiRegister(email, password, name, avatar, phoneNumber);
     if (res.token) {
       await completeSession(res.token);
     }
   };
 
   const logout = () => {
+    localStorage.removeItem("bydrop_token");
     localStorage.removeItem("bubbly_token");
+    localStorage.removeItem("bydrop_cache_conversations");
     localStorage.removeItem("bubbly_cache_conversations");
     localStorage.removeItem("bubbly_cache_stories");
     localStorage.removeItem("bubbly_cache_contacts");

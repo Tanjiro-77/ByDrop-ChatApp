@@ -2,8 +2,9 @@ import React, { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Animated, {
   Easing,
-  interpolate,
   SharedValue,
+  cancelAnimation,
+  interpolate,
   useAnimatedStyle,
   useSharedValue,
   withDelay,
@@ -38,6 +39,9 @@ export const GlassBubble = ({
         true
       )
     );
+    return () => {
+      cancelAnimation(progress);
+    };
   }, [delayMs, durationMs, progress]);
 
   const animStyle = useAnimatedStyle(() => ({
@@ -108,6 +112,9 @@ export const FireflyDust = ({
         true
       )
     );
+    return () => {
+      cancelAnimation(twinkle);
+    };
   }, [delayMs, durationMs, twinkle]);
 
   const style = useAnimatedStyle(() => ({
@@ -168,6 +175,9 @@ export const SonarRing = ({
         false
       )
     );
+    return () => {
+      cancelAnimation(pulse);
+    };
   }, [delayMs, durationMs, pulse]);
 
   const ringStyle = useAnimatedStyle(() => ({
@@ -230,6 +240,11 @@ export const SignalEqualizer = ({ activeColor = "#FACC15" }: { activeColor?: str
         false
       )
     );
+    return () => {
+      cancelAnimation(b1);
+      cancelAnimation(b2);
+      cancelAnimation(b3);
+    };
   }, [b1, b2, b3]);
 
   const s1 = useAnimatedStyle(() => ({
@@ -270,6 +285,9 @@ export const TapBurstEffect = ({ item }: { item: PopBurstItem }) => {
       duration: 680,
       easing: Easing.out(Easing.cubic),
     });
+    return () => {
+      cancelAnimation(progress);
+    };
   }, [progress]);
 
   const ringStyle = useAnimatedStyle(() => ({
@@ -291,8 +309,8 @@ export const TapBurstEffect = ({ item }: { item: PopBurstItem }) => {
       style={[
         styles.burstRoot,
         {
-          left: item.x,
-          top: item.y,
+          left: Number.isFinite(item.x) ? item.x : 0,
+          top: Number.isFinite(item.y) ? item.y : 0,
         },
       ]}
     >

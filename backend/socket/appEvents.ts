@@ -537,8 +537,12 @@ export function registerAppEvents(io: SocketIOServer, socket: Socket) {
             const rawHiddenIds = Array.isArray(data.hiddenFrom)
                 ? data.hiddenFrom
                 : (mePrivacyDoc?.privacy?.storyHiddenFrom || []).map((id: any) => id.toString());
-            const safeHiddenFrom = Array.from(
-                new Set(rawHiddenIds.filter((id: any) => typeof id === "string" && isValidObjectId(id)))
+            const safeHiddenFrom: string[] = Array.from(
+                new Set<string>(
+                    rawHiddenIds.filter(
+                        (id: any): id is string => typeof id === "string" && isValidObjectId(id)
+                    )
+                )
             ).slice(0, 500);
             const allowedFonts = ["classic", "serif", "mono", "neon"];
             const safeFontStyle = typeof data.fontStyle === "string" && allowedFonts.includes(data.fontStyle)
