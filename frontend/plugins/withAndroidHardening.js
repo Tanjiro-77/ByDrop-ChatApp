@@ -66,8 +66,8 @@ function withAndroidHardening(config) {
       }
 
       // 4. Create sentry.properties with org/project for source map uploads (optional)
-      // Note: With disableAutoUpload: true and SENTRY_DISABLE_NATIVE_DEBUG_UPLOAD=true,
-      // the Sentry Gradle plugin upload task should be skipped. This file is kept for
+      // Note: With disableAutoUpload: true and SENTRY_DISABLE_AUTO_UPLOAD=true,
+      // the Sentry Gradle plugin upload task is skipped. This file is kept for
       // potential future use or manual uploads.
       const sentryPropsPath = path.join(
         modConfig.modRequest.platformProjectRoot,
@@ -76,6 +76,7 @@ function withAndroidHardening(config) {
       const sentryOrg = process.env.SENTRY_ORG;
       const sentryProject = process.env.SENTRY_PROJECT;
       if (sentryOrg && sentryProject) {
+        // Format: defaults.org and defaults.project for sentry-cli compatibility
         const sentryContent = `defaults.org = ${sentryOrg}\ndefaults.project = ${sentryProject}\nauthToken = \n`;
         fs.writeFileSync(sentryPropsPath, sentryContent);
       }
