@@ -8,7 +8,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ConversationProps, MessageProps, StoryGroupProps } from "../types";
 
-const PREFIX = "@bubbly_cache_";
+const PREFIX = "@bydrop_cache_";
 
 // Keep hot data in memory across screen transitions inside the same session
 const memConversations = new Map<string, ConversationProps[]>();

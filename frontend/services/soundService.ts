@@ -70,8 +70,8 @@ export const INCOMING_RINGTONES: IncomingRingtoneOption[] = [
 ];
 
 export const DEFAULT_RINGTONE_ID: IncomingRingtoneId = "incoming_call";
-const RINGTONE_STORAGE_KEY = "@bubbly_incoming_ringtone_v1";
-const SOUND_ENABLED_KEY = "bubbly_sound_enabled";
+const RINGTONE_STORAGE_KEY = "@bydrop_incoming_ringtone_v1";
+const SOUND_ENABLED_KEY = "bydrop_sound_enabled";
 
 let cachedRingtoneId: IncomingRingtoneId = DEFAULT_RINGTONE_ID;
 

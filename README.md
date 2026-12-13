@@ -7,9 +7,9 @@ Bydrop is a full-stack, real-time messaging application for conversations, group
 ---
 
 <p align="center">
-  <a href="https://github.com/Tanjiro-77/bubbly-chatapp"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub repository" /></a>
+  <a href="https://github.com/Tanjiro-77/bydrop"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub repository" /></a>
   <a href="https://bydrop.app"><img src="https://img.shields.io/badge/Website-Visit-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Bydrop website" /></a>
-  <a href="https://github.com/Tanjiro-77/bubbly-chatapp/releases/latest"><img src="https://img.shields.io/badge/Latest_Release-v4.2.1-F59E0B?style=for-the-badge" alt="Latest release v4.2.1" /></a>
+  <a href="https://github.com/Tanjiro-77/bydrop/releases/latest"><img src="https://img.shields.io/badge/Latest_Release-v5.0.0-F59E0B?style=for-the-badge" alt="Latest release v5.0.0" /></a>
 </p>
 
 <p align="center">
@@ -555,8 +555,8 @@ bydrop/
 ### 1 — Clone the repository
 
 ```bash
-git clone https://github.com/Tanjiro-77/bubbly-chatapp.git
-cd bubbly-chatapp
+git clone https://github.com/Tanjiro-77/bydrop.git
+cd bydrop
 ```
 
 ### 2 — Backend
@@ -852,7 +852,7 @@ Include the following when filing a bug report:
 - Error messages & stack traces.
 - Device model, OS version, and Bydrop version (`4.2.1`).
 
-Submit via the [GitHub Issues page](https://github.com/Tanjiro-77/bubbly-chatapp/issues).
+Submit via the [GitHub Issues page](https://github.com/Tanjiro-77/bydrop/issues).
 
 ---
 
@@ -870,7 +870,7 @@ Refer to the license files in `backend/` and `frontend/` for applicable terms.
 
 Creator and sole developer of Bydrop.
 
-[GitHub Profile](https://github.com/Tanjiro-77) · [Source Repository](https://github.com/Tanjiro-77/bubbly-chatapp) · [Project Website](https://bydrop.app/)
+[GitHub Profile](https://github.com/Tanjiro-77) · [Source Repository](https://github.com/Tanjiro-77/bydrop) · [Project Website](https://bydrop.app/)
 
 **Built with 💛, curiosity, and a lot of code.**
 

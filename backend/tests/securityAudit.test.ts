@@ -140,7 +140,7 @@ test.describe("Layer 1-8 Security Audit Suite", () => {
             () =>
                 validateStartupEnv({
                     NODE_ENV: "production",
-                    MONGODB_URI: "mongodb://localhost:27017/bubbly",
+                    MONGODB_URI: "mongodb://localhost:27017/bydrop",
                     JWT_SECRET: TEST_SECRET,
                     ALLOWED_ORIGINS: "https://bydrop.app",
                 }),
@@ -151,7 +151,7 @@ test.describe("Layer 1-8 Security Audit Suite", () => {
             () =>
                 validateStartupEnv({
                     NODE_ENV: "production",
-                    MONGODB_URI: "mongodb://mongo.internal:27017/bubbly",
+                    MONGODB_URI: "mongodb://mongo.internal:27017/bydrop",
                     JWT_SECRET: TEST_SECRET,
                     ALLOWED_ORIGINS: "https://bydrop.app",
                 }),
@@ -163,7 +163,7 @@ test.describe("Layer 1-8 Security Audit Suite", () => {
                 validateStartupEnv({
                     NODE_ENV: "production",
                     MONGODB_URI: "mongodb+srv://user:pass@cluster0.mongodb.net/bydrop",
-                    JWT_SECRET: "bubbly_secret_jwt_key",
+                    JWT_SECRET: "bydrop_secret_jwt_key",
                     ALLOWED_ORIGINS: "https://bydrop.app",
                 }),
             /JWT_SECRET/i

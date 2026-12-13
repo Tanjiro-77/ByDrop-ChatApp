@@ -5,6 +5,7 @@ const PLACEHOLDER_PATTERNS = [
     /^example/i,
     /^replace_me/i,
     /^todo/i,
+    /^bydrop_secret/i,
     /^bubbly_secret/i,
     /^secret$/i,
     /^password$/i,

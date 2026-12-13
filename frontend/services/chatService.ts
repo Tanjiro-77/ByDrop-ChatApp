@@ -4,7 +4,7 @@ import { API_URL } from '../constants';
 import { getAuthToken } from '../utils/secureStore';
 
 const voiceTranscriptCache = new Map<string, string>();
-const TRANSCRIPT_CACHE_PREFIX = '@bubbly_voice_transcript_';
+const TRANSCRIPT_CACHE_PREFIX = '@bydrop_voice_transcript_';
 
 export async function getCachedVoiceTranscript(messageId: string): Promise<string | null> {
     if (!messageId) return null;

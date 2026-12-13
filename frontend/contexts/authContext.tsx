@@ -232,11 +232,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         try {
             const keys = await AsyncStorage.getAllKeys();
             const sessionKeys = keys.filter(k =>
-                k.startsWith('@bubbly_draft_') ||
-                k.startsWith('@bubbly_outbox_') ||
-                k.startsWith('@bubbly_scheduled_') ||
-                k.startsWith('@bubbly_synced_contacts_') ||
-                k.startsWith('@bubbly_cache_')
+                k.startsWith('@bydrop_draft_') ||
+                k.startsWith('@bydrop_outbox_') ||
+                k.startsWith('@bydrop_scheduled_') ||
+                k.startsWith('@bydrop_synced_contacts_') ||
+                k.startsWith('@bydrop_cache_')
             );
             if (sessionKeys.length > 0) {
                 await AsyncStorage.multiRemove(sessionKeys);

@@ -248,7 +248,7 @@ export interface ChatTheme {
 
 export const CHAT_THEMES: ChatTheme[] = [
     {
-        id: 'bubbly',
+        id: 'bydrop',
         name: 'Bydrop Warm',
         icon: '☀️',
         bg: colors.white,
@@ -1824,7 +1824,7 @@ const Conversation = () => {
             setComposerCursor(nextCursor);
             setMessage(nextText);
             if (conversationId) {
-                AsyncStorage.setItem(`@bubbly_draft_${conversationId}`, nextText).catch(() => {});
+                AsyncStorage.setItem(`@bydrop_draft_${conversationId}`, nextText).catch(() => {});
             }
         },
         [mentionState, message, conversationId]
@@ -1921,7 +1921,7 @@ const Conversation = () => {
             setSelectedTheme(CHAT_THEMES[0]);
             setCustomWallpaperUri(null);
         }
-        AsyncStorage.getItem(`@bubbly_draft_${conversationId}`).then((draft) => {
+        AsyncStorage.getItem(`@bydrop_draft_${conversationId}`).then((draft) => {
             if (draft && draft.trim()) {
                 setMessage(draft);
             }
@@ -1995,7 +1995,7 @@ const Conversation = () => {
                 getScheduledMessages(onSchedList, true);
             };
         }
-        AsyncStorage.getItem(`@bubbly_scheduled_${conversationId}`).then((raw) => {
+        AsyncStorage.getItem(`@bydrop_scheduled_${conversationId}`).then((raw) => {
             if (raw) {
                 try {
                     const list = JSON.parse(raw);
@@ -2008,7 +2008,7 @@ const Conversation = () => {
     const saveScheduled = useCallback(async (list: Array<{ id: string; conversationId: string; content: string; sendAt: number; label: string; isEncrypted?: boolean; e2ee?: any; attachement?: string | null; attachmentMeta?: any }>) => {
         setScheduledMessages(list);
         if (conversationId) {
-            await AsyncStorage.setItem(`@bubbly_scheduled_${conversationId}`, JSON.stringify(list)).catch(() => {});
+            await AsyncStorage.setItem(`@bydrop_scheduled_${conversationId}`, JSON.stringify(list)).catch(() => {});
         }
     }, [conversationId]);
 
@@ -2036,7 +2036,7 @@ const Conversation = () => {
                     }));
                     setMessages(prev => {
                         const updated = [...noteItems, ...prev];
-                        AsyncStorage.setItem(`@bubbly_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
+                        AsyncStorage.setItem(`@bydrop_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
                         return updated;
                     });
                 } else {
@@ -2066,7 +2066,7 @@ const Conversation = () => {
     const flushOfflineScheduled = useCallback(async () => {
         if (!conversationId || isNotesToSelf || !isSocketConnected()) return;
         try {
-            const raw = await AsyncStorage.getItem(`@bubbly_scheduled_${conversationId}`);
+            const raw = await AsyncStorage.getItem(`@bydrop_scheduled_${conversationId}`);
             if (!raw) return;
             const list = JSON.parse(raw);
             if (!Array.isArray(list) || list.length === 0) return;
@@ -2224,13 +2224,13 @@ const Conversation = () => {
 
     useEffect(() => {
         if (!conversationId) return;
-        AsyncStorage.getItem(`@bubbly_chat_theme_${conversationId}`).then((savedId) => {
+        AsyncStorage.getItem(`@bydrop_chat_theme_${conversationId}`).then((savedId) => {
             if (savedId) {
                 const found = CHAT_THEMES.find(t => t.id === savedId);
                 if (found) setSelectedTheme(found);
             }
         }).catch(() => {});
-        AsyncStorage.getItem(`@bubbly_custom_wallpaper_${conversationId}`).then((savedUri) => {
+        AsyncStorage.getItem(`@bydrop_custom_wallpaper_${conversationId}`).then((savedUri) => {
             if (savedUri) setCustomWallpaperUri(savedUri);
         }).catch(() => {});
     }, [conversationId]);
@@ -2240,8 +2240,8 @@ const Conversation = () => {
         setCustomWallpaperUri(null);
         setShowThemeModal(false);
         if (conversationId) {
-            AsyncStorage.setItem(`@bubbly_chat_theme_${conversationId}`, th.id).catch(() => {});
-            AsyncStorage.removeItem(`@bubbly_custom_wallpaper_${conversationId}`).catch(() => {});
+            AsyncStorage.setItem(`@bydrop_chat_theme_${conversationId}`, th.id).catch(() => {});
+            AsyncStorage.removeItem(`@bydrop_custom_wallpaper_${conversationId}`).catch(() => {});
         }
     };
 
@@ -2257,7 +2257,7 @@ const Conversation = () => {
                 const uri = res.assets[0].uri;
                 setCustomWallpaperUri(uri);
                 if (conversationId) {
-                    await AsyncStorage.setItem(`@bubbly_custom_wallpaper_${conversationId}`, uri).catch(() => {});
+                    await AsyncStorage.setItem(`@bydrop_custom_wallpaper_${conversationId}`, uri).catch(() => {});
                 }
             }
         } catch (e) {
@@ -2274,7 +2274,7 @@ const Conversation = () => {
 
     useEffect(() => {
         if (!conversationId || !isNotesToSelf) return;
-        AsyncStorage.getItem(`@bubbly_disappearing_${conversationId}`).then((saved) => {
+        AsyncStorage.getItem(`@bydrop_disappearing_${conversationId}`).then((saved) => {
             if (saved) {
                 const sec = parseInt(saved, 10);
                 if (!isNaN(sec)) setDisappearingSeconds(sec);
@@ -2294,7 +2294,7 @@ const Conversation = () => {
         setDisappearingSeconds(seconds);
         if (conversationId) {
             if (isNotesToSelf) {
-                await AsyncStorage.setItem(`@bubbly_disappearing_${conversationId}`, seconds.toString()).catch(() => {});
+                await AsyncStorage.setItem(`@bydrop_disappearing_${conversationId}`, seconds.toString()).catch(() => {});
             } else if (isSocketConnected()) {
                 setDisappearingTimer({ conversationId, seconds });
             } else {
@@ -2351,7 +2351,7 @@ const Conversation = () => {
     const flushOutbox = useCallback(async () => {
         if (!conversationId || isNotesToSelf || !isSocketConnected()) {
             if (conversationId && !isNotesToSelf) {
-                AsyncStorage.getItem(`@bubbly_outbox_${conversationId}`).then((raw) => {
+                AsyncStorage.getItem(`@bydrop_outbox_${conversationId}`).then((raw) => {
                     const q = raw ? JSON.parse(raw) : [];
                     setOutboxCount(Array.isArray(q) ? q.length : 0);
                 }).catch(() => setOutboxCount(0));
@@ -2359,7 +2359,7 @@ const Conversation = () => {
             return;
         }
         try {
-            const key = `@bubbly_outbox_${conversationId}`;
+            const key = `@bydrop_outbox_${conversationId}`;
             const raw = await AsyncStorage.getItem(key);
             if (!raw) { setOutboxCount(0); return; }
             const queue: any[] = JSON.parse(raw);
@@ -2506,7 +2506,7 @@ const Conversation = () => {
     useEffect(() => {
         if (isNotesToSelf) {
             setHasMore(false);
-            AsyncStorage.getItem(`@bubbly_notes_${conversationId}`).then((raw) => {
+            AsyncStorage.getItem(`@bydrop_notes_${conversationId}`).then((raw) => {
                 if (raw) {
                     try {
                         const saved = JSON.parse(raw);
@@ -2623,7 +2623,7 @@ const Conversation = () => {
                 return next;
             });
             try {
-                const key = `@bubbly_outbox_${conversationId}`;
+                const key = `@bydrop_outbox_${conversationId}`;
                 const raw = await AsyncStorage.getItem(key);
                 if (raw) {
                     const queue = JSON.parse(raw);
@@ -3227,7 +3227,7 @@ const Conversation = () => {
             };
             setMessages(prev => {
                 const updated = [noteMsg, ...prev];
-                AsyncStorage.setItem(`@bubbly_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
+                AsyncStorage.setItem(`@bydrop_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
                 return updated;
             });
             recordMessageSentActivity(conversationId as string);
@@ -3330,7 +3330,7 @@ const Conversation = () => {
                 };
             });
             if (isNotesToSelf) {
-                AsyncStorage.setItem(`@bubbly_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
+                AsyncStorage.setItem(`@bydrop_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
             }
             return updated;
         });
@@ -3465,7 +3465,7 @@ const Conversation = () => {
                                 const updated = prev.map(m =>
                                     ownIds.includes(m.id) ? { ...m, isDeleted: true, content: "", attachement: null, voiceUrl: null } : m
                                 );
-                                AsyncStorage.setItem(`@bubbly_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
+                                AsyncStorage.setItem(`@bydrop_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
                                 return updated;
                             });
                         } else {
@@ -3504,7 +3504,7 @@ const Conversation = () => {
                         reactions: hadSame ? existing : [...existing, { emoji, userId: currentUser.id!, userName: currentUser.name || "You" }],
                     };
                 });
-                AsyncStorage.setItem(`@bubbly_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
+                AsyncStorage.setItem(`@bydrop_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
                 return updated;
             });
             return;
@@ -3521,9 +3521,9 @@ const Conversation = () => {
             if (draftSaveTimerRef.current) clearTimeout(draftSaveTimerRef.current);
             draftSaveTimerRef.current = setTimeout(() => {
                 if (text.trim()) {
-                    AsyncStorage.setItem(`@bubbly_draft_${conversationId}`, text).catch(() => {});
+                    AsyncStorage.setItem(`@bydrop_draft_${conversationId}`, text).catch(() => {});
                 } else {
-                    AsyncStorage.removeItem(`@bubbly_draft_${conversationId}`).catch(() => {});
+                    AsyncStorage.removeItem(`@bydrop_draft_${conversationId}`).catch(() => {});
                 }
             }, 320);
         }
@@ -3666,7 +3666,7 @@ const Conversation = () => {
             };
             setMessages(prev => {
                 const updated = [noteMsg, ...prev];
-                AsyncStorage.setItem(`@bubbly_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
+                AsyncStorage.setItem(`@bydrop_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
                 return updated;
             });
             recordMessageSentActivity(conversationId as string);
@@ -3876,7 +3876,7 @@ const Conversation = () => {
             };
             setMessages(prev => {
                 const updated = [noteMsg, ...prev];
-                AsyncStorage.setItem(`@bubbly_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
+                AsyncStorage.setItem(`@bydrop_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
                 return updated;
             });
             recordMessageSentActivity(conversationId as string);
@@ -4055,7 +4055,7 @@ const Conversation = () => {
             };
             setMessages(prev => {
                 const updated = [noteMsg, ...prev];
-                AsyncStorage.setItem(`@bubbly_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
+                AsyncStorage.setItem(`@bydrop_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
                 return updated;
             });
             recordMessageSentActivity(conversationId as string);
@@ -4064,7 +4064,7 @@ const Conversation = () => {
                 draftSaveTimerRef.current = null;
             }
             if (conversationId) {
-                AsyncStorage.removeItem(`@bubbly_draft_${conversationId}`).catch(() => {});
+                AsyncStorage.removeItem(`@bydrop_draft_${conversationId}`).catch(() => {});
             }
             setMessage("");
             setSelectedFile(null);
@@ -4106,7 +4106,7 @@ const Conversation = () => {
             }
 
             try {
-                const key = `@bubbly_outbox_${conversationId}`;
+                const key = `@bydrop_outbox_${conversationId}`;
                 const raw = await AsyncStorage.getItem(key);
                 const queue = raw ? JSON.parse(raw) : [];
                 queue.push({
@@ -4127,7 +4127,7 @@ const Conversation = () => {
             }
 
             if (conversationId) {
-                AsyncStorage.removeItem(`@bubbly_draft_${conversationId}`).catch(() => {});
+                AsyncStorage.removeItem(`@bydrop_draft_${conversationId}`).catch(() => {});
             }
             setMessage("");
             setReplyTo(null);
@@ -4165,7 +4165,7 @@ const Conversation = () => {
                 markLocalSilentMessage(clientId);
             }
             if (conversationId) {
-                AsyncStorage.removeItem(`@bubbly_draft_${conversationId}`).catch(() => {});
+                AsyncStorage.removeItem(`@bydrop_draft_${conversationId}`).catch(() => {});
             }
             setMessage("");
             setReplyTo(null);
@@ -4193,7 +4193,7 @@ const Conversation = () => {
             } else {
                 // Never fall back to plaintext in E2EE chats: queue safely into outbox until keys sync
                 try {
-                    const outboxKey = `@bubbly_outbox_${conversationId}`;
+                    const outboxKey = `@bydrop_outbox_${conversationId}`;
                     const raw = await AsyncStorage.getItem(outboxKey);
                     const queue = raw ? JSON.parse(raw) : [];
                     queue.push({
@@ -4268,7 +4268,7 @@ const Conversation = () => {
                 draftSaveTimerRef.current = null;
             }
             if (conversationId) {
-                AsyncStorage.removeItem(`@bubbly_draft_${conversationId}`).catch(() => {});
+                AsyncStorage.removeItem(`@bydrop_draft_${conversationId}`).catch(() => {});
             }
             setMessage(""); setSelectedFile(null); setReplyTo(null); setIsViewOnce(false); setIsHd(false); setIsSilentSend(false);
         } catch { BubblyAlert.alert("Error", "Failed to send message"); }
@@ -4335,7 +4335,7 @@ const Conversation = () => {
             const updated = prev.map(m =>
                 m.id === messageId ? { ...m, isDeleted: true, content: "", attachement: null, attachmentMeta: null, voiceUrl: null } : m
             );
-            AsyncStorage.setItem(`@bubbly_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
+            AsyncStorage.setItem(`@bydrop_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
             return updated;
         });
     }, [conversationId]);
@@ -4346,7 +4346,7 @@ const Conversation = () => {
             const updated = prev.map(m =>
                 m.id === messageId ? { ...m, content: newContent, isEdited: true } : m
             );
-            AsyncStorage.setItem(`@bubbly_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
+            AsyncStorage.setItem(`@bydrop_notes_${conversationId}`, JSON.stringify(updated)).catch(() => {});
             return updated;
         });
     }, [conversationId]);
@@ -4484,7 +4484,7 @@ const Conversation = () => {
     };
 
     const handleLockCurrentChat = async () => {
-        const lockedKey = currentUser?.id ? `@bubbly_locked_chats_${currentUser.id}` : '@bubbly_locked_chats';
+        const lockedKey = currentUser?.id ? `@bydrop_locked_chats_${currentUser.id}` : '@bydrop_locked_chats';
         try {
             const stored = await AsyncStorage.getItem(lockedKey);
             let list: string[] = [];
@@ -4736,7 +4736,7 @@ const Conversation = () => {
                 deliveryStatus={messageStatuses[item.message.id]}
                 searchHighlight={isSearching && searchQuery.trim() ? searchQuery.trim() : undefined}
                 isTargetHighlight={highlightMessageId === item.message.id}
-                customBubbleMine={selectedTheme.id === 'bubbly' && accentMineBubble ? accentMineBubble : selectedTheme.bubbleMine}
+                customBubbleMine={selectedTheme.id === 'bydrop' && accentMineBubble ? accentMineBubble : selectedTheme.bubbleMine}
                 customBubbleOther={selectedTheme.bubbleOther}
                 isNotesToSelf={isNotesToSelf}
                 onLocalDelete={handleLocalDelete}
@@ -4897,7 +4897,7 @@ const Conversation = () => {
                             <TouchableOpacity
                                 onPress={async () => {
                                     hapticTap("warning");
-                                    if (conversationId) await AsyncStorage.removeItem(`@bubbly_outbox_${conversationId}`).catch(() => {});
+                                    if (conversationId) await AsyncStorage.removeItem(`@bydrop_outbox_${conversationId}`).catch(() => {});
                                     setOutboxCount(0);
                                     setMessages(prev => prev.filter(m => !m.id.startsWith('temp_')));
                                     setMessageStatuses(prev => {
@@ -5128,7 +5128,7 @@ const Conversation = () => {
                                     onPress={() => {
                                         hapticTap("light");
                                         setMessage("");
-                                        if (conversationId) AsyncStorage.removeItem(`@bubbly_draft_${conversationId}`).catch(() => {});
+                                        if (conversationId) AsyncStorage.removeItem(`@bydrop_draft_${conversationId}`).catch(() => {});
                                     }}
                                     activeOpacity={0.7}
                                 >

@@ -137,7 +137,7 @@ const Home = () => {
     const [selectedConvIds, setSelectedConvIds] = useState<string[]>([]);
     const isHomeSelectMode = selectedConvIds.length > 0;
 
-    const lockedStorageKey = currentUser?.id ? `@bubbly_locked_chats_${currentUser.id}` : '@bubbly_locked_chats';
+    const lockedStorageKey = currentUser?.id ? `@bydrop_locked_chats_${currentUser.id}` : '@bydrop_locked_chats';
 
     const loadDraftsAndLocked = useCallback(async () => {
         try {
@@ -173,13 +173,13 @@ const Home = () => {
             setQuietHours(qh);
             setSortOrder(savedSort);
 
-            const draftKeys = allKeys.filter(k => k.startsWith('@bubbly_draft_'));
+            const draftKeys = allKeys.filter(k => k.startsWith('@bydrop_draft_'));
             if (draftKeys.length > 0) {
                 const pairs = await AsyncStorage.multiGet(draftKeys);
                 const drafts: Record<string, string> = {};
                 pairs.forEach(([key, val]) => {
                     if (val && val.trim()) {
-                        const cId = key.replace('@bubbly_draft_', '');
+                        const cId = key.replace('@bydrop_draft_', '');
                         drafts[cId] = val;
                     }
                 });

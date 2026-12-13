@@ -1,4 +1,4 @@
-const DEFAULT_PROD_API_URL = "https://bubbly-chatapp.onrender.com";
+const DEFAULT_PROD_API_URL = "https://bydrop-chatapp.onrender.com";
 
 function resolveApiUrl(): string {
   const raw = (process.env.EXPO_PUBLIC_API_URL || "").trim().replace(/\/$/, "");

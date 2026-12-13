@@ -19,7 +19,7 @@ import { hasUserPin, storeUserPin, verifyUserPin } from "../utils/secureStore";
 import Typo from "./Typo";
 import { BubblyAlert } from "./BubblyAlert";
 
-const APP_LOCK_KEY_PREFIX = "bubbly_app_lock_enabled";
+const APP_LOCK_KEY_PREFIX = "bydrop_app_lock_enabled";
 const MAX_PIN_ATTEMPTS = 5;
 const PIN_LOCKOUT_MS = 30_000;
 

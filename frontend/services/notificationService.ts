@@ -16,9 +16,9 @@ import {
     syncCallRingtoneToBackend,
 } from "./soundService";
 
-const PUSH_TOKEN_STORAGE_KEY = "bubbly_expo_push_token";
-const NOTIF_ENABLED_STORAGE_KEY = "bubbly_notifications_enabled";
-const SOUND_ENABLED_STORAGE_KEY = "bubbly_sound_enabled";
+const PUSH_TOKEN_STORAGE_KEY = "bydrop_expo_push_token";
+const NOTIF_ENABLED_STORAGE_KEY = "bydrop_notifications_enabled";
+const SOUND_ENABLED_STORAGE_KEY = "bydrop_sound_enabled";
 
 export type PushRegistrationState =
     | "idle"
@@ -176,7 +176,7 @@ export function configureNotificationHandler() {
                 if (soundPref === "false") {
                     soundEnabled = false;
                 }
-                const focusRaw = await AsyncStorage.getItem("@bubbly_focus_mode_v1");
+                const focusRaw = await AsyncStorage.getItem("@bydrop_focus_mode_v1");
                 if (focusRaw) {
                     const focus = JSON.parse(focusRaw);
                     const focusActive = focus?.enabled && (!focus.until || Date.now() < focus.until);

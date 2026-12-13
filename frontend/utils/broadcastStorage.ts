@@ -30,7 +30,7 @@ export interface BroadcastList {
 
 function getStorageKey(userId?: string | null): string {
     const clean = (userId || "default").trim() || "default";
-    return `@bubbly_broadcast_lists_${clean}`;
+    return `@bydrop_broadcast_lists_${clean}`;
 }
 
 export async function getBroadcastLists(userId?: string | null): Promise<BroadcastList[]> {

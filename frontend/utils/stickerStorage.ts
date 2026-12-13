@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-export const STICKER_PACKS_STORAGE_KEY = "@bubbly_sticker_packs_v1";
+export const STICKER_PACKS_STORAGE_KEY = "@bydrop_sticker_packs_v1";
 export const MAX_STICKER_PACKS = 5;
 export const MAX_STICKERS_PER_PACK = 30;
 export const MAX_STICKER_BYTES = 2 * 1024 * 1024; // 2 MB

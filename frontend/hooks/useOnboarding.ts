@@ -7,7 +7,7 @@
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-export const ONBOARDING_KEY = "bubbly_onboarding_completed";
+export const ONBOARDING_KEY = "bydrop_onboarding_completed";
 
 /**
  * Returns true if the user has previously completed or skipped onboarding.

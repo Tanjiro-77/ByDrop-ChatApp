@@ -53,7 +53,7 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m"
           JAVA_TOOL_OPTIONS: "-XX:MaxMetaspaceSize=1024m"
-          EXPO_PUBLIC_API_URL: https://bubbly-chatapp.onrender.com
+          EXPO_PUBLIC_API_URL: https://bydrop-chatapp.onrender.com
           EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME: dafb37rpe
           EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET: images_1
           EXPO_PUBLIC_AGORA_APP_ID: ff4f2dea21944c55b1512724e18448aa
@@ -63,19 +63,19 @@ jobs:
           if [ -n "${EXPO_TOKEN:-}" ]; then
             echo "EXPO_TOKEN detected - building via EAS local build..."
             npm install -g eas-cli
-            eas build --platform android --profile production-apk --local --non-interactive --output bubbly-production.apk
+            eas build --platform android --profile production-apk --local --non-interactive --output bydrop-production.apk
           else
             echo "EXPO_TOKEN not set - building release APK via Expo prebuild + Gradle..."
             npx expo prebuild --platform android --no-install
             cd android
             chmod +x gradlew
             ./gradlew assembleRelease --no-daemon
-            cp app/build/outputs/apk/release/app-release.apk ../bubbly-production.apk
+            cp app/build/outputs/apk/release/app-release.apk ../bydrop-production.apk
           fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: bubbly-production-apk
-          path: frontend/bubbly-production.apk
+          name: bydrop-production-apk
+          path: frontend/bydrop-production.apk
           if-no-files-found: error

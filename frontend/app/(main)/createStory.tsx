@@ -87,7 +87,7 @@ const GRADIENT_PRESETS: GradientPreset[] = [
     },
 ];
 
-const STORY_DRAFT_KEY = '@bubbly_story_draft_v1';
+const STORY_DRAFT_KEY = '@bydrop_story_draft_v1';
 
 const CreateStory = () => {
     const router = useRouter();

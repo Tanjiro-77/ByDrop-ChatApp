@@ -258,8 +258,8 @@ export const RealtimeNotifier = () => {
 
             try {
                 const [enabledPref, soundPref, focus, privacy, quietHours] = await Promise.all([
-                    AsyncStorage.getItem("bubbly_notifications_enabled"),
-                    AsyncStorage.getItem("bubbly_sound_enabled"),
+                    AsyncStorage.getItem("bydrop_notifications_enabled"),
+                    AsyncStorage.getItem("bydrop_sound_enabled"),
                     getFocusMode(),
                     getPrivacyShield(),
                     getQuietHours(),

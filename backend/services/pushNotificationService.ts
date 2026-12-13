@@ -94,7 +94,7 @@ export function formatMessageNotificationBody(message: {
     }
 
     const rawTrimmed = (message.content || "").trim();
-    const trimmedContent = rawTrimmed.split(/\n?\[BUBBLY_(?:GAME|COUNTDOWN|CHECKLIST)\]/)[0].trim();
+    const trimmedContent = rawTrimmed.split(/\n?\[BYDROP_(?:GAME|COUNTDOWN|CHECKLIST)\]/)[0].trim();
 
     switch (message.type) {
         case "image": {

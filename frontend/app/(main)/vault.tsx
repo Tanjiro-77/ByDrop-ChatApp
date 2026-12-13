@@ -32,7 +32,7 @@ import { useAuth } from "../../contexts/authContext";
 import { ConversationProps, ResponseProps } from "../../types";
 import { hasUserPin, storeUserPin, verifyUserPin } from "../../utils/secureStore";
 
-export const LOCKED_CHATS_KEY_PREFIX = "@bubbly_locked_chats";
+export const LOCKED_CHATS_KEY_PREFIX = "@bydrop_locked_chats";
 const MAX_VAULT_ATTEMPTS = 5;
 const VAULT_LOCKOUT_MS = 30_000;
 

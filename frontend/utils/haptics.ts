@@ -23,7 +23,7 @@ export type HapticKind =
 
 export type HapticStrength = "standard" | "strong" | "ultra" | "off";
 
-const HAPTIC_STRENGTH_KEY = "@bubbly_haptic_strength_v1";
+const HAPTIC_STRENGTH_KEY = "@bydrop_haptic_strength_v1";
 
 let currentStrength: HapticStrength = "strong";
 let initialized = false;

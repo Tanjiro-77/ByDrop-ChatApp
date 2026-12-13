@@ -132,7 +132,7 @@ const ContactProfileScreen = () => {
     const displayName = nicknameInput.trim() || nameStr || "Contact";
     const isDirectChat = isDirect !== "false";
 
-    const lockedStorageKey = currentUser?.id ? `@bubbly_locked_chats_${currentUser.id}` : "@bubbly_locked_chats";
+    const lockedStorageKey = currentUser?.id ? `@bydrop_locked_chats_${currentUser.id}` : "@bydrop_locked_chats";
 
     // ── Check Vault Lock Status ──
     useEffect(() => {
@@ -753,10 +753,10 @@ const ContactProfileScreen = () => {
                                                 hapticTap("heavy");
                                                 if (conversationIdStr) {
                                                     deleteConversation({ conversationId: conversationIdStr });
-                                                    await AsyncStorage.removeItem(`@bubbly_draft_${conversationIdStr}`).catch(() => {});
-                                                    await AsyncStorage.removeItem(`@bubbly_outbox_${conversationIdStr}`).catch(() => {});
-                                                    await AsyncStorage.removeItem(`@bubbly_disappearing_${conversationIdStr}`).catch(() => {});
-                                                    await AsyncStorage.removeItem(`@bubbly_custom_wallpaper_${conversationIdStr}`).catch(() => {});
+                                                    await AsyncStorage.removeItem(`@bydrop_draft_${conversationIdStr}`).catch(() => {});
+                                                    await AsyncStorage.removeItem(`@bydrop_outbox_${conversationIdStr}`).catch(() => {});
+                                                    await AsyncStorage.removeItem(`@bydrop_disappearing_${conversationIdStr}`).catch(() => {});
+                                                    await AsyncStorage.removeItem(`@bydrop_custom_wallpaper_${conversationIdStr}`).catch(() => {});
                                                 }
                                                 if (router.canDismiss?.()) router.dismissAll();
                                                 router.replace("/(main)/home");

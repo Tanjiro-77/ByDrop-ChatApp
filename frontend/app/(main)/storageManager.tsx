@@ -32,7 +32,7 @@ import BackButton from "../../components/BackButton";
 import { colors, radius, spacingX, spacingY } from "../../constants/theme";
 import { scale, verticalScale } from "../../utils/styling";
 
-const STORAGE_PREFS_KEY = "@bubbly_storage_prefs";
+const STORAGE_PREFS_KEY = "@bydrop_storage_prefs";
 
 interface StoragePreferences {
     mobilePhotos: boolean;

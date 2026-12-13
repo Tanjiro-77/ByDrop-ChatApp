@@ -12,13 +12,13 @@ import { Platform } from "react-native";
 import * as Crypto from "expo-crypto";
 import nacl from "tweetnacl";
 
-const MIGRATION_COMPLETED_KEY = "bubbly_secure_store_migrated_v2";
-const TOKEN_MIGRATED_KEY = "bubbly_token_migrated_to_secure_store";
+const MIGRATION_COMPLETED_KEY = "bydrop_secure_store_migrated_v2";
+const TOKEN_MIGRATED_KEY = "bydrop_token_migrated_to_secure_store";
 
-const AUTH_TOKEN_KEY = "bubbly_auth_token";
-const USER_ID_KEY = "bubbly_user_id";
+const AUTH_TOKEN_KEY = "bydrop_auth_token";
+const USER_ID_KEY = "bydrop_user_id";
 const LEGACY_TOKEN_KEY = "token";
-const PIN_STORAGE_KEY_PREFIX = "@bubbly_vault_pin";
+const PIN_STORAGE_KEY_PREFIX = "@bydrop_vault_pin";
 
 const PIN_KDF_ROUNDS = 5000;
 const PIN_V2_PREFIX = "v2$";
@@ -297,11 +297,11 @@ export async function runMigrations(): Promise<void> {
 }
 
 function pinSaltKey(userId: string): string {
-  return `bubbly_pin_salt_${sanitizeSecureKey(userId || "default")}`;
+  return `bydrop_pin_salt_${sanitizeSecureKey(userId || "default")}`;
 }
 
 function pinHashKey(userId: string): string {
-  return `bubbly_pin_hash_${sanitizeSecureKey(userId || "default")}`;
+  return `bydrop_pin_hash_${sanitizeSecureKey(userId || "default")}`;
 }
 
 function computePinHashV2(pin: string, saltB64: string): string {

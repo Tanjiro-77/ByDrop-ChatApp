@@ -10,7 +10,7 @@ import { Platform } from "react-native";
 import { formatRichPreviewText, getPrivacyShield, notifyFeatureListeners } from "../utils/featureStorage";
 import { NOTIFICATION_SOUND_FILE } from "./soundService";
 
-const REMINDERS_KEY = "@bubbly_message_reminders_v1";
+const REMINDERS_KEY = "@bydrop_message_reminders_v1";
 
 export interface SavedMessageReminder {
     id: string;

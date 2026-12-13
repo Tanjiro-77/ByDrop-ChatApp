@@ -51,8 +51,8 @@ const NewConversationModal = () => {
     const createTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const syncCacheKey = currentUser?.id
-        ? `@bubbly_synced_contacts_${currentUser.id}`
-        : '@bubbly_synced_contacts_default';
+        ? `@bydrop_synced_contacts_${currentUser.id}`
+        : '@bydrop_synced_contacts_default';
 
     // Restore persisted synced contacts immediately on open, and quietly refresh matches
     useEffect(() => {

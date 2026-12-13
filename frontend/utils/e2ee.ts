@@ -173,8 +173,8 @@ export interface E2EEConversationKeyEntry {
     keyVersion: number;
 }
 
-const IDENTITY_KEY_PREFIX = "bubbly_e2ee_identity_";
-const CONV_KEY_PREFIX = "bubbly_e2ee_convkey_";
+const IDENTITY_KEY_PREFIX = "bydrop_e2ee_identity_";
+const CONV_KEY_PREFIX = "bydrop_e2ee_convkey_";
 const identityCache = new Map<string, E2EEIdentityKeys>();
 const convKeyCache = new Map<string, string>();
 const publicKeyCache = new Map<string, { publicKey: string; keyVersion: number; fingerprint: string }>();

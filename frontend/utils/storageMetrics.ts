@@ -10,7 +10,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Image } from "expo-image";
 import { estimateStickerStorageBytes } from "./stickerStorage";
 
-const NETWORK_USAGE_KEY = "@bubbly_network_usage_v1";
+const NETWORK_USAGE_KEY = "@bydrop_network_usage_v1";
 
 export interface NetworkUsageStats {
     messagesSent: number;
@@ -81,17 +81,17 @@ export async function computeRealStorageBreakdown(): Promise<RealStorageBreakdow
 
     try {
         const allKeys = await AsyncStorage.getAllKeys();
-        const appKeys = allKeys.filter((k) => k.startsWith("@bubbly_") || k.startsWith("bubbly_"));
+        const appKeys = allKeys.filter((k) => k.startsWith("@bydrop_") || k.startsWith("bydrop_"));
         const entries = appKeys.length > 0 ? await AsyncStorage.multiGet(appKeys) : [];
 
         for (const [k, v] of entries) {
             const valBytes = utf8ByteLength(v);
-            if (!v || k === "@bubbly_sticker_packs_v1") {
+            if (!v || k === "@bydrop_sticker_packs_v1") {
                 // Sticker pack size already accounted for via estimateStickerStorageBytes
                 continue;
             }
 
-            if (k.startsWith("@bubbly_cache_msgs_")) {
+            if (k.startsWith("@bydrop_cache_msgs_")) {
                 clearableKeysCount++;
                 // Inspect cached message JSON to separate voice / media metadata from cache envelope
                 try {
@@ -124,19 +124,19 @@ export async function computeRealStorageBreakdown(): Promise<RealStorageBreakdow
                 } catch {}
                 cacheBytes += valBytes;
             } else if (
-                k.startsWith("@bubbly_cache_") ||
-                k === "@bubbly_silent_msg_ids_v1" ||
+                k.startsWith("@bydrop_cache_") ||
+                k === "@bydrop_silent_msg_ids_v1" ||
                 k === NETWORK_USAGE_KEY
             ) {
                 clearableKeysCount++;
                 cacheBytes += valBytes;
             } else if (
-                k.startsWith("@bubbly_draft_") ||
-                k.startsWith("@bubbly_outbox_") ||
-                k.startsWith("@bubbly_scheduled_") ||
-                k.startsWith("@bubbly_scratchpad_") ||
-                k.startsWith("@bubbly_contact_notes_") ||
-                k.startsWith("@bubbly_checklist_state_")
+                k.startsWith("@bydrop_draft_") ||
+                k.startsWith("@bydrop_outbox_") ||
+                k.startsWith("@bydrop_scheduled_") ||
+                k.startsWith("@bydrop_scratchpad_") ||
+                k.startsWith("@bydrop_contact_notes_") ||
+                k.startsWith("@bydrop_checklist_state_")
             ) {
                 docsBytes += valBytes;
             } else if (k.includes("voice") || k.includes("audio")) {
@@ -173,7 +173,7 @@ export async function computeRealStorageBreakdown(): Promise<RealStorageBreakdow
 }
 
 /**
- * Clears ONLY temporary caches (image disk/memory caches + @bubbly_cache_* + transient IDs).
+ * Clears ONLY temporary caches (image disk/memory caches + @bydrop_cache_* + transient IDs).
  * Never removes drafts, outbox, stickers, broadcast lists, preferences, or SecureStore secrets.
  */
 export async function clearRealAppCache(): Promise<{ freedBytes: number }> {
@@ -181,7 +181,7 @@ export async function clearRealAppCache(): Promise<{ freedBytes: number }> {
     try {
         const allKeys = await AsyncStorage.getAllKeys();
         const cacheKeys = allKeys.filter(
-            (k) => k.startsWith("@bubbly_cache_") || k === "@bubbly_silent_msg_ids_v1"
+            (k) => k.startsWith("@bydrop_cache_") || k === "@bydrop_silent_msg_ids_v1"
         );
         await Promise.all([
             Image.clearDiskCache?.().catch(() => false),

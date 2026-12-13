@@ -36,13 +36,13 @@ import {
     saveQuietHours,
 } from "../utils/featureStorage";
 
-export const NOTIF_PREF_KEY = "bubbly_notifications_enabled";
-export const SOUND_PREF_KEY = "bubbly_sound_enabled";
-export const APP_LOCK_PREF_KEY = "bubbly_app_lock_enabled";
-export const PRIVACY_PREFS_KEY = "@bubbly_privacy_prefs_v1";
-export const STORAGE_PREFS_KEY = "@bubbly_storage_prefs";
-const GLOBAL_BUNDLE_KEY = "@bubbly_settings_bundle_global_v1";
-const userBundleKey = (userId: string) => `@bubbly_settings_bundle_user_${userId}`;
+export const NOTIF_PREF_KEY = "bydrop_notifications_enabled";
+export const SOUND_PREF_KEY = "bydrop_sound_enabled";
+export const APP_LOCK_PREF_KEY = "bydrop_app_lock_enabled";
+export const PRIVACY_PREFS_KEY = "@bydrop_privacy_prefs_v1";
+export const STORAGE_PREFS_KEY = "@bydrop_storage_prefs";
+const GLOBAL_BUNDLE_KEY = "@bydrop_settings_bundle_global_v1";
+const userBundleKey = (userId: string) => `@bydrop_settings_bundle_user_${userId}`;
 
 export type LastSeenOption = "everyone" | "contacts" | "nobody";
 export type StoryPrivacyOption = "everyone" | "contacts" | "except";
@@ -232,7 +232,7 @@ async function applyBundleToLocalKeys(bundle: UserPreferencesBundle, userId?: st
         savePrivacyShield(bundle.privacyShield),
         saveQuietHours(bundle.quietHours),
         saveFavoriteReactions(bundle.favoriteReactions),
-        AsyncStorage.setItem("@bubbly_incoming_ringtone_v1", bundle.callRingtone),
+        AsyncStorage.setItem("@bydrop_incoming_ringtone_v1", bundle.callRingtone),
     ];
     if (bundle.storagePrefs) {
         tasks.push(AsyncStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify(bundle.storagePrefs)));
