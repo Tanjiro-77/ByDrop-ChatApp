@@ -79,60 +79,6 @@ function withAndroidHardening(config) {
         fs.writeFileSync(sentryPropsPath, sentryContent);
       }
 
-      // 5. Add sentry block configuration to disable source map upload in build.gradle
-      // This prevents the "An organization ID or slug is required" error during build
-      const buildGradlePath = path.join(
-        modConfig.modRequest.platformProjectRoot,
-        "app",
-        "build.gradle"
-      );
-      if (fs.existsSync(buildGradlePath)) {
-        let buildGradle = fs.readFileSync(buildGradlePath, "utf8");
-
-        // Check if we already added the Sentry disable configuration
-        if (!buildGradle.includes("sentry {")) {
-          // Create a sentry block before dependencies block with upload disabled
-          const org = process.env.SENTRY_ORG || '';
-          const proj = process.env.SENTRY_PROJECT || '';
-          const sentryBlock = `  // Sentry configuration - disable uploads during build
-  // Source maps are handled separately via EAS
-  sentry {
-    organization = "${org}"
-    project = "${proj}"
-    sourceMapUploadEnabled = false
-    nativeSymbolUploadEnabled = false
-  }
-`;
-          // Insert before dependencies block or before the closing brace of android block
-          if (buildGradle.includes("dependencies {")) {
-            buildGradle = buildGradle.replace(
-              /(\s+)dependencies\s*\{/,
-              `${sentryBlock}$1dependencies {$`
-            );
-          } else {
-            // Insert before the closing brace of android block
-            buildGradle = buildGradle.replace(
-              /(\s+)\}/,
-              `${sentryBlock}$1}`
-            );
-          }
-          fs.writeFileSync(buildGradlePath, buildGradle);
-        } else {
-          // Sentry block exists - add upload disable if not already present
-          if (!buildGradle.includes("sourceMapUploadEnabled = false")) {
-            const disableConfig = `    sourceMapUploadEnabled = false
-    nativeSymbolUploadEnabled = false
-`;
-            // Add inside the sentry block, after the opening brace
-            buildGradle = buildGradle.replace(
-              /sentry\s*\{/,
-              `sentry {\n${disableConfig}`
-            );
-            fs.writeFileSync(buildGradlePath, buildGradle);
-          }
-        }
-      }
-
       return modConfig;
     },
   ]);
