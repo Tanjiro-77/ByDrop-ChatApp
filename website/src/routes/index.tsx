@@ -17,6 +17,7 @@ import {
   allFeatures,
   useReveal,
   CtaBand,
+  CountUp,
 } from "@/components/site/shared";
 import { PhoneSimulator } from "@/components/site/phone-simulator";
 import { ScreenshotsTour } from "@/components/site/screenshots-tour";
@@ -115,18 +116,30 @@ function IndexPage() {
 
             {/* Metric counters */}
             <div className="mt-12 grid grid-cols-3 gap-6 border-t border-border/70 pt-8">
-              {[
-                [`${allFeatures.length}+`, "Features Built"],
-                ["< 50ms", "Socket Latency"],
-                [APP_VERSION, "Latest Release"],
-              ].map(([n, l]) => (
-                <div key={l}>
-                  <p className="font-display text-3xl font-extrabold text-gradient">{n}</p>
-                  <p className="mt-1 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
-                    {l}
-                  </p>
-                </div>
-              ))}
+              <div data-reveal data-reveal-stagger="0.1" className="reveal">
+                <p className="font-display text-3xl font-extrabold text-gradient">
+                  <CountUp value={allFeatures.length} duration={1200} suffix="+" />
+                </p>
+                <p className="mt-1 text-xs font-semibold text-muted-foreground uppercase tracking-wide" data-reveal data-reveal-delay="0.1s">
+                  Features Built
+                </p>
+              </div>
+              <div data-reveal data-reveal-stagger="0.1" className="reveal">
+                <p className="font-display text-3xl font-extrabold text-gradient" data-reveal data-reveal-delay="0.2s">
+                  <span className="tabular-nums">&lt; 50ms</span>
+                </p>
+                <p className="mt-1 text-xs font-semibold text-muted-foreground uppercase tracking-wide" data-reveal data-reveal-delay="0.2s">
+                  Socket Latency
+                </p>
+              </div>
+              <div data-reveal data-reveal-stagger="0.1" className="reveal">
+                <p className="font-display text-3xl font-extrabold text-gradient" data-reveal data-reveal-delay="0.3s">
+                  <CountUp value={parseFloat(APP_VERSION.replace('v', ''))} duration={1200} prefix="v" />
+                </p>
+                <p className="mt-1 text-xs font-semibold text-muted-foreground uppercase tracking-wide" data-reveal data-reveal-delay="0.3s">
+                  Latest Release
+                </p>
+              </div>
             </div>
 
             {/* Quick feature tick badges */}

@@ -8,8 +8,31 @@ import {
   CtaBand,
   useReveal,
 } from "@/components/site/shared";
-import { Search, Languages, Mic, Play, Pause, Palette, RotateCcw } from "lucide-react";
+import {
+  Search,
+  RotateCcw,
+  type LucideIcon,
+  Languages,
+  Mic,
+  Palette,
+  Play,
+  Pause,
+} from "lucide-react";
 import { sounds } from "@/lib/sound";
+
+// Map group names to their accent colors for icons
+const groupColors: Record<string, string> = {
+  "Real-Time Messaging": "amber",
+  "HD Voice & Video Calls": "purple",
+  "Privacy, Security & Vault": "emerald",
+  "Story Studio & Social Sharing": "pink",
+  "Groups & Collaboration": "blue",
+  "Media, Audio & Storage": "teal",
+  "Design & Mobile Experience": "yellow",
+  "v5.0.0 AI Transcription, Durable Sync & Calling": "orange",
+  "Productivity, Focus & Analytics": "sky",
+  "Organization, Status & Personalization": "rose",
+};
 
 export const Route = createFileRoute("/features")({
   head: () => ({
@@ -129,23 +152,24 @@ export function FeaturesPage() {
 
             {/* Category Filter Pills */}
             <div className="mt-4 flex flex-wrap gap-1.5 border-t border-border/70 pt-4">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => {
-                    sounds.playTap();
-                    setSelectedCategory(cat);
-                  }}
-                  className={`rounded-full px-3.5 py-1 text-xs font-bold transition-all ${
-                    selectedCategory === cat
-                      ? "bg-primary text-primary-foreground shadow-xs scale-102"
-                      : "bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+              {categories.map((cat, idx) => {
+                const isActive = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      sounds.playTap();
+                      setSelectedCategory(cat);
+                    }}
+                    className={`rounded-full px-3.5 py-1 text-xs font-bold transition-all ${isActive ? "bg-primary text-primary-foreground shadow-xs scale-102" : "bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"}`}
+                    style={{ "--reveal-delay": `${idx * 40}ms` } as React.CSSProperties}
+                    data-reveal
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -303,23 +327,40 @@ export function FeaturesPage() {
 
                   {/* Feature Cards Grid */}
                   <div className="grid gap-4 sm:grid-cols-2">
-                    {g.items.map(({ icon: Icon, title, text }) => (
-                      <div
-                        key={title}
-                        data-reveal
-                        className="reveal spotlight-card group rounded-3xl p-6"
-                      >
-                        <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 border border-primary/20 text-primary transition-transform group-hover:scale-110">
-                          <Icon className="h-6 w-6" />
+                    {g.items.map(({ icon: Icon, title, text }) => {
+                      const color = groupColors[g.name] || "primary";
+                      const colorMap: Record<string, string> = {
+                        amber: "bg-amber-500/15 border-amber-500/25 text-amber-500",
+                        purple: "bg-purple-500/15 border-purple-500/25 text-purple-400",
+                        emerald: "bg-emerald-500/15 border-emerald-500/25 text-emerald-500",
+                        pink: "bg-pink-500/15 border-pink-500/25 text-pink-400",
+                        blue: "bg-blue-500/15 border-blue-500/25 text-blue-400",
+                        teal: "bg-teal-500/15 border-teal-500/25 text-teal-400",
+                        yellow: "bg-yellow-500/15 border-yellow-500/25 text-yellow-500",
+                        orange: "bg-orange-500/15 border-orange-500/25 text-orange-500",
+                        sky: "bg-sky-500/15 border-sky-500/25 text-sky-400",
+                        rose: "bg-rose-500/15 border-rose-500/25 text-rose-500",
+                        primary: "bg-primary/15 border-primary/25 text-primary",
+                      };
+                      const iconClass = colorMap[color] || colorMap.primary;
+                      return (
+                        <div
+                          key={title}
+                          data-reveal
+                          className="reveal spotlight-card group rounded-3xl p-6 border-beam"
+                        >
+                          <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl ${iconClass} transition-transform group-hover:scale-110`}>
+                            <Icon className="h-6 w-6" />
+                          </div>
+
+                          <h3 className="font-display text-lg font-bold text-foreground leading-snug">
+                            {title}
+                          </h3>
+
+                          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
                         </div>
-
-                        <h3 className="font-display text-lg font-bold text-foreground leading-snug">
-                          {title}
-                        </h3>
-
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               ))}

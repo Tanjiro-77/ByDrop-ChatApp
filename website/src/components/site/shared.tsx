@@ -519,8 +519,19 @@ export function useReveal() {
       (entries) =>
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.classList.add("is-in");
-            io.unobserve(e.target);
+            const target = e.target as HTMLElement;
+            // Handle stagger if parent has [data-reveal-stagger]
+            const staggerParent = target.closest("[data-reveal-stagger]");
+            if (staggerParent) {
+              const children = Array.from(staggerParent.querySelectorAll("[data-reveal]"));
+              const index = children.indexOf(target);
+              if (index !== -1) {
+                const delay = parseInt(staggerParent.getAttribute("data-reveal-stagger-delay") || "80");
+                target.style.setProperty("--reveal-delay", `${index * delay}ms`);
+              }
+            }
+            target.classList.add("is-in");
+            io.unobserve(target);
           }
         }),
       { threshold: 0.08 },
@@ -549,6 +560,49 @@ export function useReveal() {
       window.removeEventListener("pointermove", onPointerMove);
     };
   }, []);
+}
+
+// ── Animated Counter ──────────────────────────────────────────
+export function CountUp({
+  value,
+  duration = 2000,
+  prefix = "",
+  suffix = "",
+}: {
+  value: number | string;
+  duration?: number;
+  prefix?: string;
+  suffix?: string;
+}) {
+  const [count, setCount] = useState(0);
+  const target = typeof value === "string" ? parseInt(value.replace(/\D/g, "")) : value;
+
+  useEffect(() => {
+    let startTime: number | null = null;
+    let animationFrame: number;
+
+    const step = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const easeOutExpo = 1 - Math.pow(2, -10 * progress);
+      setCount(Math.floor(easeOutExpo * target));
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(step);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(animationFrame);
+  }, [target, duration]);
+
+  return (
+    <span className="tabular-num">
+      {prefix}
+      {count.toLocaleString()}
+      {suffix}
+    </span>
+  );
 }
 
 export function ScrollProgressBar() {
@@ -713,18 +767,19 @@ export function PageHero({
 }) {
   return (
     <section className="glow-backdrop grid-bg relative overflow-hidden px-5 pb-16 pt-24 text-center">
-      {/* Side ambient orbs */}
+      {/* Aurora orbs */}
       <div
-        className="pointer-events-none absolute -left-28 top-1/2 h-56 w-56 -translate-y-1/2 rounded-full opacity-15 blur-3xl float-soft"
-        style={{ background: "var(--gradient-warm)" }}
+        className="aurora -left-24 top-24 h-64 w-64 bg-primary/25"
+        style={{ animation: "float-soft 8s ease-in-out infinite" }}
       />
       <div
-        className="pointer-events-none absolute -right-28 top-1/3 h-56 w-56 -translate-y-1/2 rounded-full opacity-15 blur-3xl float-soft"
-        style={{ background: "var(--gradient-warm)", animationDelay: "2.5s" }}
+        className="aurora -right-24 bottom-12 h-64 w-64 bg-amber-500/20"
+        style={{ animation: "float-soft 8s ease-in-out infinite", animationDelay: "2s" }}
       />
 
       <div className="relative mx-auto max-w-4xl">
-        <div className="inline-flex items-center gap-2">
+        <div data-reveal className="reveal inline-flex items-center gap-2">
+          <span className="overline-label mr-2"></span>
           <span className="chip">
             <Sparkles className="h-3.5 w-3.5 text-primary" /> {eyebrow}
           </span>
@@ -735,14 +790,28 @@ export function PageHero({
           )}
         </div>
 
-        <h1 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-extrabold leading-[1.12] sm:text-6xl">
+        <h1
+          data-reveal
+          className="mx-auto mt-6 max-w-3xl font-display text-4xl font-extrabold leading-[1.12] sm:text-6xl"
+          style={{ "--reveal-delay": "100ms" } as React.CSSProperties}
+        >
           {title}
         </h1>
 
-        <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">{text}</p>
+        <p
+          data-reveal
+          className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg"
+          style={{ "--reveal-delay": "200ms" } as React.CSSProperties}
+        >
+          {text}
+        </p>
 
         {/* Shimmer divider */}
-        <div className="mx-auto mt-8 h-1 w-20 rounded-full bg-linear-to-r from-transparent via-primary/70 to-transparent" />
+        <div
+          data-reveal
+          className="reveal mx-auto mt-10 h-px w-32 bg-linear-to-r from-transparent via-primary/50 to-transparent"
+          style={{ "--reveal-delay": "300ms" } as React.CSSProperties}
+        />
       </div>
     </section>
   );
