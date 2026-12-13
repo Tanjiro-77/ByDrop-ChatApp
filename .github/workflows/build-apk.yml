@@ -61,7 +61,7 @@ jobs:
           EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID: ${{ secrets.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID }}
           SENTRY_ORG: f3e0f31bc94b594d4bb12368775c2d51
           SENTRY_PROJECT: 4512487548518400
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN:- }}
+          SENTRY_DISABLE_NATIVE_DEBUG_UPLOAD: true
         run: |
           if [ -n "${EXPO_TOKEN:-}" ]; then
             echo "EXPO_TOKEN detected - building via EAS local build..."
