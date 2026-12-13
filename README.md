@@ -9,7 +9,8 @@ Bydrop is a full-stack, real-time messaging application for conversations, group
 <p align="center">
   <a href="https://github.com/Tanjiro-77/bydrop"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub repository" /></a>
   <a href="https://bydrop.app"><img src="https://img.shields.io/badge/Website-Visit-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Bydrop website" /></a>
-  <a href="https://github.com/Tanjiro-77/bydrop/releases/latest"><img src="https://img.shields.io/badge/Latest_Release-v5.0.0-F59E0B?style=for-the-badge" alt="Latest release v5.0.0" /></a>
+  <a href="https://github.com/Tanjiro-77/bydrop/releases/latest"><img src="https://img.shields.io/badge/latest-v5.0.0-F59E0B?style=for-the-badge&logo=tag" alt="Latest release v5.0.0" /></a>
+  <a href="https://github.com/Tanjiro-77/bydrop/releases/tag/v5.0.0"><img src="https://img.shields.io/badge/v5.0.0--rebrand-8B5CF6?style=for-the-badge&logo=git" alt="v5.0.0 Rebrand Release" /></a>
 </p>
 
 <p align="center">
@@ -24,10 +25,26 @@ Bydrop is a full-stack, real-time messaging application for conversations, group
 
 ---
 
-## ✨ What's New in v4.2.1
+## ✨ What's New in v5.0.0
+
+Bydrop has been **successfully rebranded from Bubbly to Bydrop** with a complete audit and update of all storage keys, API URLs, and branding assets. This release also includes:
 
 > [!IMPORTANT]
-> v4.2.1 brings **End-to-End Encryption (E2EE)** for messages and media, **Agora AES-128-GCM2 encrypted HD Voice & Video calls** with server-synced media keys, **60-digit Safety Number verification**, and **Biometric App Lock & PIN Vault**, building on the two-tier caching and instant optimistic messaging introduced in v4.1.5.
+> v5.0.0 brings **End-to-End Encryption (E2EE)** for messages and media, **Agora AES-128-GCM2 encrypted HD Voice & Video calls** with server-synced media keys, **60-digit Safety Number verification**, and **Biometric App Lock & PIN Vault**, building on the two-tier caching and instant optimistic messaging introduced in v4.1.5.
+
+### 📦 Rebrand: Bubbly → Bydrop
+
+The entire codebase has been audited and updated:
+- **Storage keys**: All `@bubbly_*` localStorage keys migrated to `@bydrop_*` with backward-compatible shim patterns
+- **API URL**: Default prod API URL updated to `bydrop-chatapp.onrender.com`
+- **Theme ID**: Default theme ID changed from `'bubbly'` to `'bydrop'`
+- **App lock keys**: Updated from `bubbly_app_lock_enabled` to `bydrop_app_lock_enabled`
+- **Notification keys**: Updated to `bydrop_notifications_enabled` and `bydrop_sound_enabled`
+- **E2EE keys**: Updated identity and conversation key prefixes
+- **Rich card markers**: Legacy `[BUBBLY_*]` constants preserved for backward-compatible message parsing
+
+> [!NOTE]
+> Backward-compatibility shims are preserved in the codebase for users migrating from Bubbly (legacy message markers, storage key fallbacks, and E2EE key recovery patterns).
 
 ### 🔐 End-to-End Encryption & Call Security (v4.2.1)
 
@@ -197,6 +214,7 @@ The repository contains four connected parts:
 - **Instant optimistic send** — message appears immediately at 0 ms perceived latency; `messageAck` confirms or rolls back.
 - Swipe-to-reply with haptic feedback.
 - Media attachments, voice notes, voice-playback speed (1×, 1.5×, 2×).
+- **E2EE messaging** — messages and media encrypted on-device with X25519 + XSalsa20-Poly1305.
 - Inline translation to Spanish.
 - In-chat search with navigation.
 - Pinned & saved messages.
@@ -211,6 +229,7 @@ The repository contains four connected parts:
 - **Rich cards** — countdown timers and interactive game cards.
 - **Smart date separators** — localised date labels between message groups.
 - **Debounced draft save** — draft persists with 320 ms debounce; no typing lag.
+- **GIF support** — browse and send animated GIFs inline with instant optimistic preview.
 - Connection status feedback.
 
 ### GIF Support
@@ -268,13 +287,15 @@ The invite sheet can be opened from:
 
 ### Voice & Video Calls
 
-- Agora-powered voice & video calls.
+- **Agora-powered HD voice & video calls** with end-to-end encryption (AES-128-GCM2).
+- **E2EE call media** — encrypted at source with server-synced media keys.
 - Incoming call handling with full-screen notification: accept / reject / cancel.
 - In-call mute, speaker, end controls.
 - Animated avatar effects, call-quality indicator.
 - Floating video preview, camera-flip shortcut.
 - Call history and resource cleanup.
 - Multiple custom ringtones (`incoming_call.mp3` → `incoming_call_4.mp3`).
+- 60-digit Safety Number verification for call identity.
 
 ### Permissions & Onboarding
 
@@ -284,7 +305,8 @@ The invite sheet can be opened from:
 
 ### Design & Mobile Experience
 
-- Consistent spacing, typography, corner radii, shadows.
+- **Honey Amber visual identity** — warm stone-900 backgrounds, amber-400 accents, clear Inter typography.
+- **Dark & light themes** — fully supported with automatic system-aware switching.
 - **Animated splash screen** — staggered amber gradient logo entrance.
 - **Route transitions** — `slide_from_right` with dark `contentStyle`.
 - **Reanimated spring press** on Button (scale 0.968).
@@ -401,6 +423,119 @@ sequenceDiagram
     App->>Cache: setCachedMessages(updated)
 ```
 
+### Local Storage Architecture: Shim Patterns for Bubbly → Bydrop Migration
+
+The frontend uses a **shim pattern** for all localStorage / AsyncStorage keys to ensure seamless migration from Bubbly to Bydrop without data loss.
+
+#### Shim Pattern Definition
+
+```typescript
+// Example: Reading with fallback
+const value = await AsyncStorage.getItem('@bydrop_quick_replies_' + userId)
+               ?? await AsyncStorage.getItem('@bubbly_quick_replies_' + userId);
+
+// Example: Writing and cleaning up
+await AsyncStorage.setItem('@bydrop_quick_replies_' + userId, newValue);
+await AsyncStorage.removeItem('@bubbly_quick_replies_' + userId).catch(() => {});
+```
+
+#### Key Categories Migrated
+
+| Category | New Keys | Legacy Keys (Shim) |
+|---|---|---|
+| **Feature Stores** | `@bydrop_quick_replies_` | `@bubbly_quick_replies_` |
+| | `@bydrop_nicknames_` | `@bubbly_nicknames_` |
+| | `@bydrop_notes_` | `@bubbly_notes_` |
+| | `@bydrop_tags_` | `@bubbly_tags_` |
+| | `@bydrop_focus_mode_v1` | `@bubbly_focus_mode_v1` |
+| | `@bydrop_custom_status` | `@bubbly_custom_status` |
+| | `@bydrop_appearance` | `@bubbly_appearance` |
+| | `@bydrop_privacy_shield` | `@bubbly_privacy_shield_` |
+| | `@bydrop_archived_ids` | `@bubbly_archived_ids` |
+| | `@bydrop_silent_ids` | `@bubbly_silent_ids` |
+| **E2EE Keys** | `@bydrop_e2ee_identity_` | `@bubbly_e2ee_identity_` |
+| | `@bydrop_e2ee_convkey_` | `@bubbly_e2ee_convkey_` |
+| **Call & Media** | `@bydrop_draft_` | `@bubbly_draft_` |
+| | `@bydrop_scheduled_` | `@bubbly_scheduled_` |
+| | `@bydrop_voice_transcript_` | `@bubbly_voice_transcript_` |
+| | `@bydrop_outbox_` | `@bubbly_outbox_` |
+| **Notification Keys** | `bydrop_expo_push_token` | `bubbly_expo_push_token` |
+| | `bydrop_notifications_enabled` | `bubbly_notifications_enabled` |
+| | `bydrop_sound_enabled` | `bubbly_sound_enabled` |
+| **App Security** | `bydrop_app_lock_enabled` | `bubbly_app_lock_enabled` |
+| **Broadcast Lists** | `@bydrop_broadcast_` | `@bubbly_broadcast_` |
+| **Voice Messages** | `@bydrop_voice_notes_` | `@bubbly_voice_notes_` |
+| **Stickers** | `@bydrop_sticker_packs_` | `@bubbly_sticker_packs_` |
+| **Haptics** | `@bydrop_last_haptic_strength_` | `@bubbly_last_haptic_strength_` |
+| **Network Metrics** | `bydrop_network_usage_bytes` | `bubbly_network_usage_bytes` |
+| **Call Theme** | `bydrop` (theme id) | `bubbly` (theme id) |
+
+#### Implementation Files
+
+- `frontend/utils/featureStorage.ts` — Core shim for all 10 feature stores
+- `frontend/utils/e2ee.ts` — E2EE identity & conversation key migration
+- `frontend/services/notificationService.ts` — Push token & toggle keys
+- `frontend/services/preferencesService.ts` — App lock keys
+- `frontend/utils/broadcastStorage.ts` — Broadcast list storage
+- `frontend/utils/chatCache.ts` — Draft & scheduled message storage
+- `frontend/services/reminderService.ts` — Reminder storage keys
+- `frontend/services/soundService.ts` — Ringtone & sound enabled keys
+- `frontend/utils/haptics.ts` — Last haptic strength storage
+- `frontend/utils/storageMetrics.ts` — Network usage metrics
+- `frontend/utils/stickerStorage.ts` — Sticker pack storage
+
+#### Backward Compatibility Rules
+
+1. **Read**: Always try new key first, fall back to legacy key
+2. **Write**: Write to new key only
+3. **Cleanup**: Remove legacy key after successful write (best-effort)
+4. **Type Aliases**: Legacy `Bubbly*Payload` types preserved for parsing old messages
+
+### Rich Card Marker System
+
+Messages can contain embedded UI elements using pattern markers:
+
+```typescript
+// New markers (Bydrop v5.0.0)
+BYDROP_GAME     = '[BYDROP_GAME|...]'
+BYDROP_COUNTDOWN = '[BYDROP_COUNTDOWN|...]'
+BYDROP_CHECKLIST = '[BYDROP_CHECKLIST|...]'
+
+// Legacy markers (deprecated but parsed for backward compatibility)
+BUBBLY_GAME     = '[BUBBLY_GAME|...]'
+BUBBLY_COUNTDOWN = '[BUBBLY_COUNTDOWN|...]'
+BUBBLY_CHECKLIST = '[BUBBLY_CHECKLIST|...]'
+```
+
+### Intentional Backward-Compatibility Shims
+
+The following `Bubbly*` artifacts are **intentionally preserved** for backward compatibility:
+
+#### `BubblyAlert` Component
+- **File**: `frontend/components/BubblyAlert.tsx`
+- **Purpose**: Drop-in replacement for `Alert.alert()` with Bydrop's Honey Amber glass card UI
+- **Preserved API**: `BubblyAlert.alert(title, message, buttons, options)` and `showBubblyAlert()`
+- **Rationale**: Public API stability for existing integrations; renaming would break any code using this component
+
+#### `Bubbly*Payload` Type Aliases
+- **Purpose**: TypeScript types for parsing legacy message content with old markers
+- **Preserved Types**: `BubblyGamePayload`, `BubblyCountdownPayload`, `BubblySplitPayload`, `BubblyDoodlePayload`, `BubblyEventPayload`, `BubblyWyrPayload`
+- **Rationale**: Required for `parseBubblyCard()` to decode messages sent before v5.0.0
+
+#### `parseBubblyCard()` Function
+- **Purpose**: Parses all rich card markers (both BYDROP_* and BUBBLY_*)
+- **Rationale**: Handles message migration gracefully; old messages remain readable
+
+#### `backend/config/env.ts` Placeholder Patterns
+- **Pattern**: `/^bubbly_secret/i` alongside `/^bydrop_secret/i`
+- **Purpose**: Detects placeholder secrets with either naming convention during validation
+- **Rationale**: Some deployments may still use legacy env var names
+
+#### `conversation.tsx` Theme ID
+- **Line 251**: `id: 'bydrop'` (changed from `'bubbly'`)
+- **Purpose**: Theme identifier for the default Bydrop Warm theme
+- **Rationale**: Consistent naming with rebrand
+
 ---
 
 ## Project Structure
@@ -515,7 +650,7 @@ bydrop/
 │   │   │   ├── incoming_call.mp3
 │   │   │   └── notification.mp3
 │   │   └── images/
-│   ├── app.json                         # version: 4.2.1
+│   ├── app.json                         # version: 5.0.0
 │   ├── eas.json
 │   └── package.json
 │
@@ -548,9 +683,10 @@ bydrop/
 - **Git**
 - **MongoDB** (local or Atlas)
 - **Expo CLI** (`npm i -g expo-cli`)
-- Android emulator / physical device  
-  _(iOS builds require macOS + Xcode)_
-- Agora, Cloudinary & Sentry credentials
+- **expo-dev-client** (`npm i -g expo-dev-client`) for custom dev builds
+- Android emulator / physical device
+- _iOS builds require macOS + Xcode_
+- Service credentials: Agora, Cloudinary, Sentry, GIPHY API
 
 ### 1 — Clone the repository
 
@@ -577,7 +713,7 @@ cd frontend
 npm install
 # create frontend/.env (see Environment Configuration)
 npx expo start
-# Press 'a' for Android, 'i' for iOS
+# Press 'a' for Android, 'i' for iOS, or 'w' for web preview
 ```
 
 ### 4 — Website
@@ -598,6 +734,18 @@ npm run dev
 
 > [!TIP]
 > Run the backend first so the mobile app can connect on startup. Use your machine's local IP (not `localhost`) in `EXPO_PUBLIC_API_URL` when testing on a physical device.
+
+### Quick Start (Development Environment)
+
+For local development, you'll need a MongoDB instance. The easiest way is with Docker:
+
+```bash
+# Start MongoDB in Docker
+docker run -d -p 27017:27017 --name bydrop-mongo mongo:7
+
+# Or use MongoDB Atlas (cloud)
+# Create an Atlas cluster and add your IP to the database access whitelist
+```
 
 ---
 
@@ -792,14 +940,14 @@ eas build --platform ios --profile production
 ```
 
 > [!NOTE]
-> iOS builds require Apple Developer signing configuration in `eas.json`. The app bundle ID is `com.bydrop.chat`, build number `11`, version code `12`.
+> iOS builds require Apple Developer signing configuration in `eas.json`. The app bundle ID is `com.bydrop.chat`.
 
 ### OTA Updates
 
 Bydrop is configured for Expo OTA updates (`runtimeVersion: appVersion`). Push JS-layer updates without a full store release:
 
 ```bash
-eas update --branch production --message "v4.2.1 hotfix"
+eas update --branch production --message "Your message here"
 ```
 
 ---
@@ -811,7 +959,7 @@ eas update --branch production --message "v4.2.1 hotfix"
 | Frontend TypeScript (`tsc --noEmit`) | ✅ Passed — 0 errors |
 | Backend TypeScript (`tsc --noEmit`) | ✅ Passed — 0 errors |
 | Backend test suite (`npm test`) | ✅ Passed — 53 tests (8 suites) |
-| App version | `4.2.1` (Android versionCode 12, iOS build 11) |
+| App version | `5.0.0` (Rebrand release from Bubbly to Bydrop) |
 
 ---
 
@@ -850,7 +998,7 @@ Include the following when filing a bug report:
 - Expected vs actual behaviour.
 - Steps to reproduce (minimal reproduction preferred).
 - Error messages & stack traces.
-- Device model, OS version, and Bydrop version (`4.2.1`).
+- Device model, OS version, and Bydrop version (`5.0.0`).
 
 Submit via the [GitHub Issues page](https://github.com/Tanjiro-77/bydrop/issues).
 
