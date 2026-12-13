@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { Lock, ShieldCheck, KeyRound, Eye, EyeOff, ArrowRight, RefreshCw, CheckCircle2 } from "lucide-react";
 import { sounds } from "@/lib/sound";
+import { useReveal } from "@/components/site/shared";
 
 function pseudoCipherBase64(input: string, nonce: string): string {
   const seed = `${nonce}:${input}`;
@@ -21,6 +22,8 @@ export function E2EEShowcase() {
   const [message, setMessage] = useState("Hey! Meet me at 6 PM near the coffee shop ☕");
   const [nonceSeed, setNonceSeed] = useState("9f4a8c12e7b1");
   const [showPlaintextToServer, setShowPlaintextToServer] = useState(false);
+
+  useReveal();
 
   const ciphertext = useMemo(() => pseudoCipherBase64(message || " ", nonceSeed), [message, nonceSeed]);
 
@@ -53,6 +56,8 @@ export function E2EEShowcase() {
             type="button"
             onClick={rotateNonce}
             className="btn-base btn-ghost-outline px-4! py-2.5! text-xs!"
+            data-reveal
+            style={{ "--reveal-delay": "0.3s" } as React.CSSProperties}
           >
             <RefreshCw className="h-3.5 w-3.5" /> Rotate Nonce
           </button>
@@ -61,7 +66,7 @@ export function E2EEShowcase() {
         {/* 3-Column Interactive Crypto Pipeline */}
         <div data-reveal className="reveal grid gap-5 lg:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch">
           {/* 1. Sender Device */}
-          <div className="spotlight-card rounded-3xl p-6 flex flex-col justify-between">
+          <div className="spotlight-card rounded-3xl p-6 flex flex-col justify-between border-beam" data-reveal style={{ "--reveal-delay": "0.1s" } as React.CSSProperties}>
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-500">
@@ -98,7 +103,7 @@ export function E2EEShowcase() {
           </div>
 
           {/* 2. Zero-Knowledge Relay Server */}
-          <div className="spotlight-card rounded-3xl p-6 flex flex-col justify-between border-emerald-500/25">
+          <div className="spotlight-card rounded-3xl p-6 flex flex-col justify-between border-emerald-500/25 border-beam" data-reveal style={{ "--reveal-delay": "0.15s" } as React.CSSProperties}>
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-500">
@@ -154,7 +159,7 @@ export function E2EEShowcase() {
           </div>
 
           {/* 3. Recipient Device */}
-          <div className="spotlight-card rounded-3xl p-6 flex flex-col justify-between">
+          <div className="spotlight-card rounded-3xl p-6 flex flex-col justify-between border-beam" data-reveal style={{ "--reveal-delay": "0.2s" } as React.CSSProperties}>
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">

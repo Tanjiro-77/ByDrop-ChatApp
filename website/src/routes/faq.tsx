@@ -7,6 +7,7 @@ import {
   GITHUB_URL,
   FEEDBACK_EMAIL,
   APP_VERSION,
+  useReveal,
 } from "@/components/site/shared";
 import { sounds } from "@/lib/sound";
 
@@ -168,8 +169,8 @@ export function FaqPage() {
               />
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-1.5 border-t border-border/70 pt-4">
-              {categories.map((cat) => (
+            <div className="mt-4 flex flex-wrap gap-1.5 border-t border-border/70 pt-4" data-reveal data-reveal-stagger="0.05" className="reveal">
+              {categories.map((cat, idx) => (
                 <button
                   key={cat}
                   type="button"
@@ -182,6 +183,8 @@ export function FaqPage() {
                       ? "bg-primary text-primary-foreground shadow-xs scale-102"
                       : "bg-surface text-muted-foreground hover:bg-muted"
                   }`}
+                  data-reveal
+                  style={{ "--reveal-delay": `${idx * 50}ms` } as React.CSSProperties}
                 >
                   {cat}
                 </button>
@@ -200,10 +203,12 @@ export function FaqPage() {
                 </p>
               </div>
             ) : (
-              filteredFaqs.map(({ q, a, emoji, category }) => (
+              filteredFaqs.map(({ q, a, emoji, category }, idx) => (
                 <details
                   key={q}
-                  className="group relative overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 open:border-primary/50 shadow-xs"
+                  data-reveal
+                  className="group relative overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 open:border-primary/50 shadow-xs border-beam"
+                  style={{ "--reveal-delay": `${idx * 120}ms` } as React.CSSProperties}
                 >
                   <summary
                     onClick={() => sounds.playTap()}
@@ -212,16 +217,16 @@ export function FaqPage() {
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-surface border border-border text-lg group-open:scale-110 transition-transform">
                       {emoji}
                     </span>
-                    <span className="flex-1 font-display font-bold text-foreground text-base">
+                    <span className="flex-1 font-display font-bold text-foreground text-base" data-reveal data-reveal-delay="0.05s">
                       {q}
                     </span>
-                    <span className="hidden sm:inline-flex rounded-full bg-surface px-2.5 py-0.5 font-mono text-[10px] font-bold text-muted-foreground">
+                    <span className="hidden sm:inline-flex rounded-full bg-surface px-2.5 py-0.5 font-mono text-[10px] font-bold text-muted-foreground" data-reveal data-reveal-delay="0.1s">
                       {category}
                     </span>
                     <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180" />
                   </summary>
 
-                  <div className="px-6 pb-6 pt-1 text-sm leading-relaxed text-muted-foreground border-t border-border/50 mt-1 pl-19">
+                  <div className="px-6 pb-6 pt-1 text-sm leading-relaxed text-muted-foreground border-t border-border/50 mt-1 pl-19" data-reveal data-reveal-delay="0.1s">
                     {a}
                   </div>
                 </details>

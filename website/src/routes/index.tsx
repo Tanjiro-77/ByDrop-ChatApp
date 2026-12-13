@@ -133,8 +133,8 @@ function IndexPage() {
                 </p>
               </div>
               <div data-reveal data-reveal-stagger="0.1" className="reveal">
-                <p className="font-display text-3xl font-extrabold text-gradient" data-reveal data-reveal-delay="0.3s">
-                  <CountUp value={parseFloat(APP_VERSION.replace('v', ''))} duration={1200} prefix="v" />
+                <p className="font-display text-3xl font-extrabold text-gradient tabular-nums" data-reveal data-reveal-delay="0.3s">
+                  {APP_VERSION}
                 </p>
                 <p className="mt-1 text-xs font-semibold text-muted-foreground uppercase tracking-wide" data-reveal data-reveal-delay="0.3s">
                   Latest Release

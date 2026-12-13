@@ -110,24 +110,24 @@ export function ScreenshotsTour() {
           </div>
 
           {/* Right: Detailed Feature Breakdown */}
-          <div data-reveal className="reveal space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
+          <div data-reveal className="reveal space-y-6" style={{ "--reveal-delay": "0.1s" } as React.CSSProperties}>
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary" data-reveal style={{ "--reveal-delay": "0.15s" } as React.CSSProperties}>
               <Sparkles className="h-3 w-3" />
               <span>
                 {currentItem.tag} · Screen {current + 1} of {appScreenshots.length}
               </span>
             </div>
 
-            <h3 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl">
+            <h3 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl" data-reveal style={{ "--reveal-delay": "0.2s" } as React.CSSProperties}>
               {currentItem.title}
             </h3>
 
-            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg" data-reveal style={{ "--reveal-delay": "0.25s" } as React.CSSProperties}>
               {currentItem.desc}
             </p>
 
             {/* Feature Checklist */}
-            <div className="spotlight-card rounded-3xl p-6">
+            <div className="spotlight-card rounded-3xl p-6 border-beam" data-reveal style={{ "--reveal-delay": "0.3s" } as React.CSSProperties}>
               <p className="font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground mb-4">
                 Screen Highlights & Engineering
               </p>

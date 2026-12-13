@@ -166,16 +166,28 @@ export function SecurityPage() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {securityPillars.map((pillar) => {
+            {securityPillars.map((pillar, idx) => {
               const Icon = pillar.icon;
+              const pillarColors = [
+                { bg: "bg-emerald-500/15", text: "text-emerald-500", border: "border-emerald-500/25" },
+                { bg: "bg-blue-500/15", text: "text-blue-500", border: "border-blue-500/25" },
+                { bg: "bg-purple-500/15", text: "text-purple-500", border: "border-purple-500/25" },
+                { bg: "bg-amber-500/15", text: "text-amber-500", border: "border-amber-500/25" },
+                { bg: "bg-teal-500/15", text: "text-teal-500", border: "border-teal-500/25" },
+                { bg: "bg-sky-500/15", text: "text-sky-500", border: "border-sky-500/25" },
+                { bg: "bg-rose-500/15", text: "text-rose-500", border: "border-rose-500/25" },
+                { bg: "bg-primary/15", text: "text-primary", border: "border-primary/25" },
+              ];
+              const colors = pillarColors[idx % pillarColors.length];
               return (
                 <div
                   key={pillar.title}
                   data-reveal
-                  className="reveal spotlight-card rounded-3xl p-6"
+                  className="reveal spotlight-card rounded-3xl p-6 border-beam"
+                  style={{ "--reveal-delay": `${idx * 100}ms` } as React.CSSProperties}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+                    <span className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${colors.bg} ${colors.text} ${colors.border}`}>
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">

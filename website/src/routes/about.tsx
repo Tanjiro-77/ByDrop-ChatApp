@@ -218,8 +218,13 @@ export function AboutPage() {
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {journeyChapters.map((ch) => (
-              <div key={ch.chapter} data-reveal className="reveal spotlight-card rounded-3xl p-6">
+            {journeyChapters.map((ch, idx) => (
+              <div
+                key={ch.chapter}
+                data-reveal
+                className="reveal spotlight-card rounded-3xl p-6 border-beam"
+                style={{ "--reveal-delay": `${idx * 100}ms` } as React.CSSProperties}
+              >
                 <div className="flex items-center justify-between mb-4">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 border border-primary/20 text-2xl">
                     {ch.emoji}
@@ -259,8 +264,8 @@ export function AboutPage() {
             </div>
 
             {/* Feedback Categories */}
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 mb-6">
-              {feedbackTypes.map((t) => (
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 mb-6" data-reveal data-reveal-stagger="0.1" className="reveal">
+              {feedbackTypes.map((t, idx) => (
                 <button
                   key={t.label}
                   type="button"
@@ -273,6 +278,8 @@ export function AboutPage() {
                       ? "border-primary bg-primary/15 shadow-xs scale-102 font-bold"
                       : "border-border bg-surface hover:bg-muted text-muted-foreground"
                   }`}
+                  data-reveal
+                  style={{ "--reveal-delay": `${idx * 80}ms` } as React.CSSProperties}
                 >
                   <span className="text-xl block mb-1">{t.emoji}</span>
                   <span className="text-xs">{t.label}</span>

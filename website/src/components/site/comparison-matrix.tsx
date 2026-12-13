@@ -36,7 +36,7 @@ export function ComparisonMatrix() {
         </div>
 
         {/* Comparison Table */}
-        <div className="spotlight-card rounded-3xl">
+        <div className="spotlight-card rounded-3xl border-beam" data-reveal style={{ "--reveal-delay": "0.1s" } as React.CSSProperties}>
           <div className="grid grid-cols-[1.6fr_1fr_1fr] border-b border-border bg-muted/40 p-5 text-sm font-bold">
             <div className="text-foreground">Platform Capabilities</div>
             <div className="flex items-center justify-center gap-1.5 text-center font-extrabold text-primary">
@@ -46,10 +46,12 @@ export function ComparisonMatrix() {
           </div>
 
           <div className="divide-y divide-border/60">
-            {features.map((f) => (
+            {features.map((f, idx) => (
               <div
                 key={f.name}
                 className="grid grid-cols-[1.6fr_1fr_1fr] items-center px-5 py-4 text-sm transition-colors hover:bg-muted/25"
+                data-reveal
+                style={{ "--reveal-delay": `${0.15 + idx * 0.05}s` } as React.CSSProperties}
               >
                 <div className="pr-3 font-medium text-foreground">{f.name}</div>
                 <div className="flex justify-center">

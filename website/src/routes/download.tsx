@@ -348,7 +348,7 @@ export function DownloadPage() {
             </p>
 
             {/* Platform Tabs */}
-            <div className="mt-6 flex justify-center gap-2">
+            <div className="mt-6 flex justify-center gap-2" data-reveal data-reveal-stagger="0.1" className="reveal">
               <button
                 type="button"
                 onClick={() => {
@@ -360,6 +360,7 @@ export function DownloadPage() {
                     ? "bg-primary text-primary-foreground shadow-xs"
                     : "bg-card border border-border text-muted-foreground hover:text-foreground"
                 }`}
+                data-reveal
               >
                 Android APK Sideload
               </button>
@@ -374,6 +375,7 @@ export function DownloadPage() {
                     ? "bg-primary text-primary-foreground shadow-xs"
                     : "bg-card border border-border text-muted-foreground hover:text-foreground"
                 }`}
+                data-reveal
               >
                 iOS & Expo Testing
               </button>
@@ -388,6 +390,7 @@ export function DownloadPage() {
                     ? "bg-primary text-primary-foreground shadow-xs"
                     : "bg-card border border-border text-muted-foreground hover:text-foreground"
                 }`}
+                data-reveal
               >
                 Run From Source
               </button>
@@ -396,11 +399,12 @@ export function DownloadPage() {
 
           {activeStepTab === "android" && (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {steps.map((st) => (
+              {steps.map((st, idx) => (
                 <div
                   key={st.step}
                   data-reveal
-                  className="reveal rounded-3xl border border-border bg-card p-6 shadow-sm hover:border-primary/50 transition-all duration-300"
+                  className="reveal rounded-3xl border border-border bg-card p-6 shadow-sm hover:border-primary/50 transition-all duration-300 border-beam"
+                  style={{ "--reveal-delay": `${idx * 100}ms` } as React.CSSProperties}
                 >
                   <div className="flex items-center justify-between mb-4">
                     <span

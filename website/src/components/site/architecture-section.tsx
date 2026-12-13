@@ -72,9 +72,9 @@ export function ArchitectureSection() {
         </div>
 
         {/* ── Architecture Nodes Flow ── */}
-        <div className="grid gap-4 md:grid-cols-4 mb-12">
+        <div data-reveal className="reveal grid gap-4 md:grid-cols-4 mb-12">
           {/* Node 1: Client */}
-          <div className="spotlight-card rounded-3xl p-6">
+          <div className="spotlight-card rounded-3xl p-6 border-beam" data-reveal style={{ "--reveal-delay": "0.1s" } as React.CSSProperties}>
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500 mb-4 border border-amber-500/20">
               <Smartphone className="h-6 w-6" />
             </div>
@@ -88,7 +88,7 @@ export function ArchitectureSection() {
           </div>
 
           {/* Node 2: Gateway */}
-          <div className="spotlight-card rounded-3xl p-6">
+          <div className="spotlight-card rounded-3xl p-6 border-beam" data-reveal style={{ "--reveal-delay": "0.15s" } as React.CSSProperties}>
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-500/10 text-purple-400 mb-4 border border-purple-500/20">
               <Server className="h-6 w-6" />
             </div>
@@ -104,7 +104,7 @@ export function ArchitectureSection() {
           </div>
 
           {/* Node 3: Socket.IO Gateway */}
-          <div className="spotlight-card rounded-3xl p-6">
+          <div className="spotlight-card rounded-3xl p-6 border-beam" data-reveal style={{ "--reveal-delay": "0.2s" } as React.CSSProperties}>
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400 mb-4 border border-emerald-500/20">
               <Radio className="h-6 w-6" />
             </div>
@@ -120,7 +120,7 @@ export function ArchitectureSection() {
           </div>
 
           {/* Node 4: Services & DB */}
-          <div className="spotlight-card rounded-3xl p-6">
+          <div className="spotlight-card rounded-3xl p-6 border-beam" data-reveal style={{ "--reveal-delay": "0.25s" } as React.CSSProperties}>
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-400 mb-4 border border-blue-500/20">
               <Database className="h-6 w-6" />
             </div>
@@ -135,7 +135,7 @@ export function ArchitectureSection() {
         </div>
 
         {/* ── Interactive Live Socket Event Stream Inspector ── */}
-        <div className="rounded-3xl border border-border bg-card overflow-hidden shadow-xl">
+        <div className="rounded-3xl border border-border bg-card overflow-hidden shadow-xl border-beam" data-reveal style={{ "--reveal-delay": "0.35s" } as React.CSSProperties}>
           <div className="flex flex-wrap items-center justify-between border-b border-border bg-muted/40 px-6 py-4 gap-3">
             <div className="flex items-center gap-2">
               <Terminal className="h-4 w-4 text-primary" />

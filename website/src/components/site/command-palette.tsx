@@ -208,7 +208,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         </div>
 
         {/* Results */}
-        <div className="max-h-[55vh] overflow-y-auto p-2">
+        <div className="max-h-[55vh] overflow-y-auto p-2" data-reveal className="reveal" style={{ "--reveal-delay": "0.1s" } as React.CSSProperties}>
           {filtered.length === 0 ? (
             <div className="py-10 text-center text-xs text-muted-foreground">
               No matching pages or actions for &ldquo;{query}&rdquo;
