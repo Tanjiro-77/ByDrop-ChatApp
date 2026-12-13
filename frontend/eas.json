@@ -38,8 +38,7 @@
       },
       "env": {
         "SENTRY_ORG": "f3e0f31bc94b594d4bb12368775c2d51",
-        "SENTRY_PROJECT": "4512487548518400",
-        "SENTRY_AUTH_TOKEN": ""
+        "SENTRY_PROJECT": "4512487548518400"
       }
     }
   },
