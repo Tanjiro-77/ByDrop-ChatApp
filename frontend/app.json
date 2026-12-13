@@ -95,7 +95,7 @@
             "./assets/audio/incoming_call_2.mp3",
             "./assets/audio/incoming_call_3.mp3",
             "./assets/audio/incoming_call_4.mp3",
-            "./assets/notification.mp3"
+            "./assets/audio/notification.mp3"
           ]
         }
       ],
