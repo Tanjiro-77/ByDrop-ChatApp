@@ -4,6 +4,7 @@ const {
   withAndroidManifest,
   withGradleProperties,
   withDangerousMod,
+  withAppBuildGradle,
 } = require("@expo/config-plugins");
 
 const PROGUARD_MARKER = "# Bydrop Play Store Release Hardening Rules";
@@ -19,7 +20,28 @@ ${PROGUARD_MARKER}
 -dontwarn io.sentry.**
 `;
 
+// Remove Sentry Gradle plugin apply line to prevent source map upload task registration
+// This is a profile-independent fix since disableAutoUpload config is ignored by the plugin
+const SENTRY_APPLY_PATTERN = /apply from: new File\(\[.+?"sentry\.gradle"\]\)/;
+
+function stripSentryGradleApply(buildGradle) {
+  if (buildGradle.includes("sentry.gradle")) {
+    return buildGradle.replace(SENTRY_APPLY_PATTERN, "// Sentry upload disabled for Play Store builds");
+  }
+  return buildGradle;
+}
+
 function withAndroidHardening(config) {
+  // 0. Strip Sentry's apply from: ... sentry.gradle line from app/build.gradle
+  // This runs AFTER Sentry's withAppBuildGradle (precedence -2 dangerous runs first,
+  // then appBuildGradle at 0), so our mod runs after Sentry injects the line
+  config = withAppBuildGradle(config, (modConfig) => {
+    if (modConfig.modResults.language === "groovy") {
+      modConfig.modResults.contents = stripSentryGradleApply(modConfig.modResults.contents);
+    }
+    return modConfig;
+  });
+
   // 1. Enforce allowBackup=false and usesCleartextTraffic=false in AndroidManifest.xml
   config = withAndroidManifest(config, (modConfig) => {
     const app = modConfig.modResults.manifest.application?.[0];
